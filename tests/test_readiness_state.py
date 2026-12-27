@@ -122,12 +122,16 @@ def test_a_blocker_blocks_regardless_of_authority(readiness_state):
     assert result.decision == "blocked"
 
 
-def test_a_withdrawn_approval_blocks_a_locally_perfect_package(readiness_state):
+@pytest.mark.parametrize("score", [None, 5.0, 9.0, 12.0])
+def test_a_withdrawn_approval_blocks_before_scoring(readiness_state, score):
     """The invalidation path, at the start of work rather than at merge."""
-    result = readiness_state.assess(facts(readiness_state, authority=False))
+    result = readiness_state.assess(facts(readiness_state, authority=False, score=score))
 
     assert result.decision == "blocked"
     assert "authoriz" in result.reason.lower()
+    record = readiness_state.to_record(result, feature_id="test", ts=NOW)
+    assert record["decision"] == "blocked"
+    assert not record["authoritative"] and record["product_approval"] is None
 
 
 def test_an_unreachable_decision_service_is_not_an_authoritative_green(readiness_state):

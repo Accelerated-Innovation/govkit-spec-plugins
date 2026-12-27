@@ -152,6 +152,11 @@ def assess(facts: Facts, *, contract: bool = True, batch: bool = False) -> Readi
     elif not facts.package_complete:
         result.decision = "blocked"
         result.reason = "the feature package is incomplete"
+    elif contract and approved_for_scope and facts.authority is False:
+        result.decision = "blocked"
+        result.reason = (
+            "the decision service does not currently authorize this baseline"
+        )
     elif facts.score is not None and facts.score < EDITS_AT:
         result.decision = "blocked"
         result.reason = f"advisory score {facts.score} is below {EDITS_AT}"
@@ -171,11 +176,6 @@ def assess(facts: Facts, *, contract: bool = True, batch: bool = False) -> Readi
         result.reason = (
             "no recorded commitment binds this exact baseline, so nothing "
             "approves this scope"
-        )
-    elif facts.authority is False:
-        result.decision = "blocked"
-        result.reason = (
-            "the decision service does not currently authorize this baseline"
         )
     elif facts.authority is None:
         result.decision = "approved_with_edits"

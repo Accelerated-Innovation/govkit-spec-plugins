@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Background, Controls, MarkerType, MiniMap, ReactFlow } from "@xyflow/react";
 import { layout, SIZES } from "./layout.js";
-import { highlightSet, indexNodes, LEVELS, placementFor, visibleGraph } from "./model.js";
+import { highlightSet, indexNodes, LEVELS, placementFor, selectionLevel, visibleGraph } from "./model.js";
 import { nodeTypes } from "./nodes.jsx";
 import { Panel } from "./Panel.jsx";
 
@@ -70,7 +70,7 @@ export function App({ graph, config }) {
     setSelected(id);
     const n = id ? byId.get(id) : null;
     if (!n) return;
-    if (n.level > level) setLevel(n.level);
+    setLevel(selectionLevel(n, level));
     if (feature && n.feature && n.feature !== feature) setFeature(null);
     if (journey && n.journey && n.journey !== journey) setJourney(null);
   }, [byId, level, feature, journey]);

@@ -29,6 +29,7 @@ identifier.
 
 import json
 import sys
+from collections import Counter
 
 GRAPH_VERSION = 1
 
@@ -91,13 +92,14 @@ def _corpus_nodes(features, source, base_url):
     uses it. Unused behavior is a finding, so it has to exist on the graph."""
     nodes, edges, rule_of = {}, [], {}
 
+    key_counts = Counter(f.get("key") or "" for f in features)
     for feat in features:
         key = feat.get("key") or ""
-        fid = _feature_id(source, key)
-        if fid in nodes:
-            # Duplicate keys are the resolver's error to report; the graph keeps
-            # the first record rather than merging two features into one card.
+        # Omit both conflicting cards. The resolver supplies the diagnostic
+        # and each affected reference gets an unresolved node.
+        if key_counts[key] > 1:
             continue
+        fid = _feature_id(source, key)
         rules = [r for r in feat.get("rules") or [] if r.get("id")]
         nodes[fid] = {
             "id": fid, "level": 2, "kind": "feature", "key": key,

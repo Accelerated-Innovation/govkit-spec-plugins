@@ -159,7 +159,23 @@ def test_two_features_claiming_one_key_make_every_reference_through_it_ambiguous
     result = workflow_resolve.resolve(workflow, corrupted)
 
     assert "duplicate-feature-key" in codes(result)
+    assert "ambiguous-ref" in codes(result)
     assert result["ok"] is False
+    assert not any("/FEATURE-inv_full#" in ref for ref in result["views"]["l3"]["referencedBy"])
+    assert not any(e["featureKey"] == "FEATURE-inv_full" for e in result["coverage"]["covered"])
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_graph_leaves_duplicate_keys_unresolved(
+        workflow_resolve, journey_graph, features, workflow, reverse):
+    clone = copy.deepcopy(next(f for f in features if f["key"] == "FEATURE-inv_full"))
+    clone["title"] = "Ambiguous copy"
+    corrupted = [clone, *features] if reverse else [*features, clone]
+    result = workflow_resolve.resolve(workflow, corrupted)
+    graph = journey_graph.build(corrupted, [result])
+    assert not any(n.get("key") == "FEATURE-inv_full" for n in graph["nodes"])
+    assert any(n["kind"] == "unresolved" and "/FEATURE-inv_full#" in n["ref"]
+               for n in graph["nodes"])
 
 
 # ------------------------------------------------------------------ broken Gherkin

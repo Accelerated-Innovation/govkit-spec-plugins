@@ -23,6 +23,7 @@ See ../../../references/workflow-source.md for the format and
 import json
 import re
 import sys
+from collections import Counter
 
 SUPPORTED_VERSIONS = (1,)
 
@@ -81,6 +82,8 @@ def index_corpus(features):
         }
 
     for key, paths in duplicates.items():
+        # Keep a marker so resolution distinguishes ambiguity from absence.
+        index[key] = {"key": key, "ambiguous": True}
         diagnostics.append(_diag(
             "error", "duplicate-feature-key",
             f"Feature key {key!r} is claimed by more than one feature ({', '.join(p for p in paths if p)}). "
@@ -190,6 +193,13 @@ def resolve_ref(ref, index, *, where, source_key=None):
         return None, [_diag(
             "error", "dangling-ref",
             f"{ref!r} names feature {feature_key!r}, which is not in the corpus.",
+            ref=ref, element=feature_key, **where,
+        )]
+
+    if feat.get("ambiguous"):
+        return None, [_diag(
+            "error", "ambiguous-ref",
+            f"{ref!r} names a feature key claimed by multiple packages.",
             ref=ref, element=feature_key, **where,
         )]
 
@@ -466,6 +476,7 @@ def coverage(workflow, features, source_key=None):
     # coverage called every element in the corpus uncovered.
     suffixes = {r.partition("/")[2] for r in referenced if "/" in r}
 
+    key_counts = Counter(f.get("key") or "" for f in features)
     covered, uncovered, partial = [], [], []
 
     for feat in features:
@@ -491,7 +502,7 @@ def coverage(workflow, features, source_key=None):
                          "featureKey": key, "name": name,
                          "idSource": node.get("idSource"), "file": node.get("file"),
                          "featureHasParseErrors": bool(feat.get("parseErrors"))}
-                hit = (ref in referenced) if local else (suffix in suffixes)
+                hit = key_counts[key] == 1 and (ref in referenced if local else suffix in suffixes)
                 (covered if hit else uncovered).append(entry)
 
     matched = {c["suffix"] for c in covered}

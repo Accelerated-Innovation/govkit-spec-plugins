@@ -17,6 +17,12 @@ const KINDS_BY_LEVEL = {
   3: new Set(["journey", "activity", "missing", "feature", "unresolved", "rule", "scenario"]),
 };
 
+// A Rule belongs to a feature at L2 but has its own canvas node at L3.
+export function selectionLevel(node, current) {
+  const first = LEVELS.find(({ level }) => KINDS_BY_LEVEL[level].has(node.kind));
+  return Math.max(current, first?.level ?? node.level);
+}
+
 const EDGES_BY_LEVEL = {
   1: new Set(["starts", "next"]),
   2: new Set(["starts", "next", "uses", "unresolved"]),

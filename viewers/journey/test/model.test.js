@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  affectedJourneys, highlightSet, placementFor, specifyingScenarios, visibleGraph,
+  affectedJourneys, highlightSet, placementFor, specifyingScenarios, visibleGraph, selectionLevel,
 } from "../src/model.js";
 
 const graph = JSON.parse(readFileSync(new URL("./fixtures/two-journeys.graph.json", import.meta.url)));
@@ -19,6 +19,14 @@ const kinds = (v) => new Set(v.nodes.map((n) => n.kind));
 const ids = (v) => new Set(v.nodes.map((n) => n.id));
 
 describe("levels add detail to the level above", () => {
+  it("a Rule picked from the feature panel appears on the canvas", () => {
+    const rule = graph.nodes.find((n) => n.kind === "rule" && n.feature === INV_FULL);
+    expect(rule.level).toBe(2);
+    const level = selectionLevel(rule, 2);
+    expect(ids(visibleGraph(graph, { level }))).toContain(rule.id);
+    expect(selectionLevel(graph.nodes.find((n) => n.id === INV_FULL), 3)).toBe(3);
+  });
+
   it("L1 shows journeys and activities only", () => {
     expect(kinds(visibleGraph(graph, { level: 1 }))).toEqual(new Set(["journey", "activity"]));
   });

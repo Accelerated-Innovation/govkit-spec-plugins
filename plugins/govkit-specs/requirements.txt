@@ -1,0 +1,4 @@
+-r references/evaluation-v2/requirements.txt
+-r skills/govkit-map-render/scripts/requirements.txt
+-r skills/govkit-metrics-emit/scripts/requirements.txt
+-r skills/govkit-synthetic-data/scripts/requirements.txt

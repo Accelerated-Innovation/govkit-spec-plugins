@@ -1,0 +1,14 @@
+{
+  "name": "govkit-specs",
+  "description": "Specification and delivery skills for GovKit.",
+  "owner": {
+    "name": "Accelerated Innovation"
+  },
+  "plugins": [
+    {
+      "name": "govkit-specs",
+      "source": "./plugins/govkit-specs",
+      "description": "Draft, refine and slice feature specifications, design workflows and agent contracts, map journeys, check readiness, generate fixtures and report delivery metrics."
+    }
+  ]
+}

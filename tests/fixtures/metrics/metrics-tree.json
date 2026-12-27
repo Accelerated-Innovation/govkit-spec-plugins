@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "product": "Shared Inbox",
+  "version": "0.1",
+  "updated": "2026-12-07",
+  "sample": true,
+  "owner": "Maya Chen, Product Lead",
+  "goal": {
+    "text": "Grow revenue from mid-size customers, a group we don't serve today",
+    "measure": {
+      "measure": "Mid-size companies using it every week",
+      "better": "up",
+      "counted": "Paying companies that answered an email that week",
+      "now": "0",
+      "source": "New product",
+      "target": "500",
+      "by_when": "End of year two",
+      "owner": "Maya Chen",
+      "how_often": "Monthly"
+    }
+  },
+  "main": {
+    "measure": "Emails answered on time",
+    "better": "up",
+    "counted": "Customer emails answered before their deadline",
+    "now": "72%",
+    "source": "Ticket export from three companies",
+    "target": "95%",
+    "by_when": "Six months after launch",
+    "owner": "Maya Chen",
+    "how_often": "Weekly",
+    "why": "Teams that answer on time have a reason to keep paying",
+    "basis": "assumption"
+  },
+  "drivers": [
+    {
+      "measure": "Emails with one owner within an hour",
+      "better": "up",
+      "counted": "New emails with a named owner within 60 minutes of arriving",
+      "now": null,
+      "source": "The pilot",
+      "target": null,
+      "by_when": null,
+      "owner": "Priya Nair",
+      "how_often": "Weekly",
+      "id": "D1",
+      "get_by": "2027-01-22",
+      "why": "Six of eight teams have no single owner, so some emails are missed",
+      "basis": "inferred"
+    },
+    {
+      "measure": "Emails passed on two or more times",
+      "better": "down",
+      "counted": "Emails that change owner at least twice before a reply",
+      "now": "19%",
+      "source": "Ticket export from three companies",
+      "target": "10%",
+      "by_when": "Six months after launch",
+      "owner": "Priya Nair",
+      "how_often": "Weekly",
+      "id": "D2",
+      "why": "Emails passed on this often were late 51% of the time",
+      "basis": "known",
+      "why_source": "Ticket export from three companies"
+    },
+    {
+      "measure": "Warnings acted on before the deadline",
+      "better": "up",
+      "counted": "Emails close to their deadline that get a reply in time, after an alert",
+      "now": null,
+      "source": "The pilot",
+      "target": null,
+      "by_when": null,
+      "owner": "Luis Ortega",
+      "how_often": "Weekly",
+      "id": "D3",
+      "get_by": "2027-01-22",
+      "why": "Team leads find out about missed deadlines the next morning, too late to act",
+      "basis": "inferred"
+    }
+  ],
+  "changes_we_can_make": [
+    {
+      "text": "Give every new email an owner",
+      "moves": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "text": "Show who is free to take it",
+      "moves": [
+        "D2"
+      ]
+    },
+    {
+      "text": "Make it easy to claim an email",
+      "moves": [
+        "D1"
+      ]
+    },
+    {
+      "text": "Alert the owner, then the team lead",
+      "moves": [
+        "D3"
+      ]
+    },
+    {
+      "text": "Show what is due next",
+      "moves": [
+        "D3"
+      ]
+    }
+  ],
+  "also": [
+    {
+      "measure": "Time team leads spend checking who is doing what",
+      "better": "down",
+      "counted": "Hours a week, reported by each team lead",
+      "now": "5 hours a week",
+      "source": "Interviews with eight support team leads",
+      "target": "1 hour a week",
+      "by_when": "Six months after launch",
+      "owner": "Maya Chen",
+      "how_often": "Every quarter"
+    }
+  ],
+  "protect": [
+    {
+      "measure": "Customer satisfaction with replies",
+      "counted": "Average score customers give after a reply",
+      "now": null,
+      "get_by": "2027-01-22",
+      "limit": "No lower than at the start",
+      "if_crossed": "Pause new alerts, and review replies with team leads",
+      "owner": "Maya Chen"
+    },
+    {
+      "measure": "Emails sent without a person approving",
+      "counted": "Replies sent with no named approver",
+      "now": "0",
+      "source": "New product",
+      "limit": "Stays at 0",
+      "if_crossed": "Stop sending, and fix it before going on",
+      "owner": "Luis Ortega"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "What are the three missing starting points?",
+      "owner": "Priya Nair",
+      "due": "2027-01-22"
+    },
+    {
+      "text": "Does answering on time lead teams to keep paying?",
+      "owner": "Maya Chen",
+      "due": "End of the pilot"
+    }
+  ],
+  "leaders": [
+    {
+      "name": "Daniel Osei",
+      "role": "Head of Product"
+    },
+    {
+      "name": "Grace Lin",
+      "role": "Finance Lead"
+    }
+  ],
+  "agreed": [],
+  "changes": []
+}

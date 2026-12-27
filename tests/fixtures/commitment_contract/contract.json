@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "commitment_key": "receipt-export",
+  "opportunity": {
+    "opportunity_ref": "prob-5d2e8a17c39f0b64",
+    "decision_thread_ref": "thread-91b3c7e0d4a5f826",
+    "outcome": "An account admin gets a year's receipts for their own account without exporting them by hand."
+  },
+  "sources": [
+    {
+      "source_key": "billing-app",
+      "repository": "acme/billing-app",
+      "revision": "9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a",
+      "path": "features",
+      "kind": "repository"
+    }
+  ],
+  "selected_behavior": [
+    {
+      "ref": "billing-app/receipt-export#rule:admins-export-own-account",
+      "kind": "rule",
+      "id_source": "tag",
+      "content_digest": "sha256:1f0c3b9e8d7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e"
+    },
+    {
+      "ref": "billing-app/receipt-export#scenario:own-account-export",
+      "kind": "scenario",
+      "id_source": "tag",
+      "content_digest": "sha256:8a2e4c6b8d0f1e3a5c7b9d1f3e5a7c9b1d3f5e7a9c1b3d5f7e9a1c3b5d7f9e1a"
+    },
+    {
+      "ref": "billing-app/receipt-export#scenario:other-account-export-denied",
+      "kind": "scenario",
+      "id_source": "tag",
+      "content_digest": "sha256:c47d2e9f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d"
+    }
+  ],
+  "exclusions": [
+    {
+      "ref": "billing-app/receipt-export#scenario:scheduled-export",
+      "reason": "Used by 1 of 9 testers; not selected for the MVP"
+    }
+  ],
+  "evidence": [],
+  "unresolved_questions": [
+    {"id": "Q1", "question": "Do exports include voided receipts?", "blocks_commitment": false}
+  ]
+}

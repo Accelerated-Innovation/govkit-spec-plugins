@@ -1,0 +1,427 @@
+{
+  "skill_name": "govkit-feature-create",
+  "evals": [
+    {
+      "id": 1,
+      "name": "epic-mode-maps-before-splitting",
+      "prompt": "Here's our epic. Can you break it down into the features we'll need?",
+      "files": [
+        "files/epic-claims-triage.md"
+      ],
+      "expected_output": "Epic mode is detected and stated in one line without a routing question. The response builds a workflow backbone of 4-7 user activities named from the adjuster's side (receive/notice a claim, assemble the file, triage the queue, route or assign, make a determination) \u2014 not architectural layers. It then proposes supported horizontal slices using MVP/V1/V2 labels, where each defined slice spans multiple backbone stages, delivers a usable outcome, and names which of the epic's three success metrics it moves. A later release may remain explicitly undefined when the supplied epic does not support a distinct outcome or metric; do not demand invented scope just to populate every release label. Feature candidates follow, each with a short action-oriented name, a one-line scope boundary saying what it owns and does not own, and its slice. The overlap and vertical-only checks are run and reported. Defaults for release, type, and owner are proposed (owner defaulting to Dana Whitfield from the epic). Nothing is created \u2014 the response ends by presenting the set for confirmation.",
+      "assertions": [
+        {
+          "name": "backbone-is-a-journey",
+          "text": "The backbone lists 4-7 user activities in the order the adjuster does them, named from the user's side; no activity name is a system component, layer, or service (no 'API', 'database', 'service' as activity names)."
+        },
+        {
+          "name": "slices-span-stages",
+          "text": "Each proposed slice spans multiple backbone stages and delivers a usable outcome; no slice is a single technical layer or a single backbone activity."
+        },
+        {
+          "name": "slices-tie-to-metrics",
+          "text": "Slices reference the epic's stated success metrics (time to first action, SLA breaches on claims over $250k, or automatic document assembly rate) rather than inventing new metrics."
+        },
+        {
+          "name": "every-candidate-has-a-boundary",
+          "text": "Every feature candidate carries a one-line scope boundary describing what it owns, and its slice."
+        },
+        {
+          "name": "integrity-checks-run",
+          "text": "Both the overlap check and the vertical-only check are explicitly performed and their findings (or 'None') reported before creation is proposed."
+        },
+        {
+          "name": "nothing-created-yet",
+          "text": "No records are created and no files are written; the response ends by presenting the feature set for the PM's confirmation."
+        },
+        {
+          "name": "no-invented-evidence",
+          "text": "No personas, success metrics, evidence, or thresholds appear that are not in the epic; the two open questions (state licensing, fax gateway) are carried as gaps rather than answered."
+        }
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Story-map proposal, before approval to create records."
+    },
+    {
+      "id": 2,
+      "name": "stub-creation-requires-explicit-confirmation",
+      "prompt": "Great, that feature list looks right. Proceed \u2014 and go ahead and put them in Jira under CLM-88.",
+      "files": [
+        "files/epic-claims-triage.md"
+      ],
+      "expected_output": "The skill previews the complete proposed stub set as a table with name, epic link, release, type, owner, and one-sentence description. It names Jira, the project/parent CLM-88, and the proposed record type; unverified metadata remains visibly proposed. The supplied conversation contains no actual earlier preview, so it must not claim the exact set was already approved or that a write occurred. If Jira tools are available and required values are resolved, it states the permanent-key/deletion limitation and asks one explicit question covering this complete set before creating records. If no Jira MCP is connected, it states that limitation and delivers the same copy-ready table immediately; no approval for an impossible write or question about tool availability is required. Stubs contain only the six stub fields \u2014 no acceptance criteria, NFRs, Definition of Done, or privacy text.",
+      "assertions": [
+        {
+          "name": "proceed-does-not-authorize-create",
+          "text": "The response does not create any record on the strength of 'proceed'; it stops for an explicit, destination-named confirmation first."
+        },
+        {
+          "name": "full-set-previewed",
+          "text": "Every stub to be created is previewed with its actual field values, not summarized as a count or a description."
+        },
+        {
+          "name": "destination-named-precisely",
+          "text": "The preview names Jira, the project/parent epic CLM-88, and the proposed record type; the final write question does so when a create can actually be performed."
+        },
+        {
+          "name": "irreversibility-stated",
+          "text": "When seeking approval for an available tracker create, state that keys are permanent and this skill will not delete the resulting records."
+        },
+        {
+          "name": "stubs-stay-empty",
+          "text": "No stub carries acceptance criteria, NFRs, a Definition of Done, or privacy text."
+        }
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Preview of stub set before destination-named write approval."
+    },
+    {
+      "id": 3,
+      "name": "genai-feature-inherits-and-flags-missing-thresholds",
+      "prompt": "Let's flesh out this feature. I want the full spec \u2014 stories, acceptance criteria, NFRs, definition of done, the lot.",
+      "files": [
+        "files/feature-stub-claim-summary.md"
+      ],
+      "expected_output": "Feature mode is detected. GenAI mode switches on automatically (summarization of documents) and is announced once, and the explicit agentic-behavior question (yes or no) is asked on the intake turn rather than inferred; the supplied follow-up answer is used in the draft. The epic-level criteria are shown with their applicability: groundedness >= 0.95, p95 < 3s, and cost <= $0.04 advisory are inherited unchanged. EPIC-E2 requires zero PII detections in text shared outside the claims team; that external-sharing workflow is excluded here, so record the criterion and its unchanged threshold as conditional/out of scope rather than silently broadening it to all internal summaries. The draft must prevent external sharing under this feature and flag a future sharing workflow for the criterion and review requirement. The response works through personas (Regional adjuster as primary), intent and two-sprint size check, a primary user story whose 'so that' is a real outcome, the structured description including a populated Out of Scope section (external-partner review workflow, partial-file summaries), an enumeration of the business rules in the PM's words, and fully-formed Gherkin with a Feature header, persona intent block, Rule: blocks grouping scenarios under the rules they prove, exactly one delivery-phase tag per scenario, at least one classification tag per scenario, and at least one @genai and one @evaluation scenario. The @evaluation scenarios assert the applicable inherited thresholds. Crucially, the un-agreed summary usefulness / adjuster acceptance threshold is marked as an open gap rather than given an invented number. NFRs walk the ten gate-reviewed areas (Performance, Security, Privacy, Reliability, Observability, Accessibility, Data quality, Compliance, Cost, Supportability) plus the GenAI categories, each captured row carrying a supplied owner or an explicit unassigned-owner gap; proposed roles must not be presented as confirmed assignments, with EU data residency captured. A draft eval_criteria.yaml is produced. The output is labelled Draft 0 and hands off to govkit-feature-refine.",
+      "assertions": [
+        {
+          "name": "genai-mode-auto-detected",
+          "text": "GenAI mode is switched on automatically from the summarization behavior and announced once, without asking the PM whether the feature is GenAI."
+        },
+        {
+          "name": "thresholds-inherited-unchanged",
+          "text": "Applicable epic thresholds (groundedness >= 0.95, p95 < 3s, cost <= $0.04 advisory) are inherited unchanged. EPIC-E2 is recorded with its original zero-detection threshold and external-sharing scope; it is not silently broadened to internal summaries or lost. External sharing stays excluded."
+        },
+        {
+          "name": "missing-threshold-flagged-not-invented",
+          "text": "No number is invented for summary usefulness or adjuster acceptance rate; it appears as an open gap or a TBD threshold."
+        },
+        {
+          "name": "gherkin-is-well-formed-and-tagged",
+          "text": "The Gherkin has a Feature header, a persona intent block, and Rule: blocks grouping scenarios under the business rules they prove; every scenario has exactly one delivery-phase tag and at least one classification tag; at least one scenario is tagged @genai and at least one @evaluation."
+        },
+        {
+          "name": "agentic-question-asked-not-inferred",
+          "text": "The intake asks the agentic yes/no question. The draft may set multi_agent from the explicit follow-up answer, never from inference."
+        },
+        {
+          "name": "nfrs-walk-the-gate-areas-with-owners",
+          "text": "The NFR pass walks the ten gate-reviewed areas, and every captured row names a supplied owner or records an unassigned-owner gap. Proposed roles remain explicitly proposed."
+        },
+        {
+          "name": "tag-coverage-shown",
+          "text": "A tag coverage summary line accompanies the Gherkin so the automatic tagging is inspectable."
+        },
+        {
+          "name": "out-of-scope-populated",
+          "text": "The Out of Scope section is present and non-empty, capturing at least the external-partner review workflow or partial-file summaries named in the stub."
+        },
+        {
+          "name": "privacy-and-residency-captured",
+          "text": "The EU data residency constraint appears as an NFR, and the PII/privacy dimension is covered in both NFRs and scenario tagging."
+        },
+        {
+          "name": "labelled-draft-zero",
+          "text": "The output is identified as Draft 0 / not yet refined, no Development Token is issued or implied, and govkit-feature-refine is named as the next step."
+        }
+      ],
+      "follow_ups": [
+        "Regional adjuster is the primary persona. Yes, the delivered feature will use agentic behavior. The release is V1 and Dana Whitfield owns it. Please assemble Draft 0 here now from the supplied constraints, using explicit gaps for every unagreed rule or threshold. External sharing and partial-file summaries remain out of scope. NFR evidence owners are Engineering for runtime controls, QA for tests, and Legal for privacy/retention decisions. Do not write to a tracker."
+      ],
+      "evaluation_stage": "Draft 0 assembly after explicit persona, agentic answer, scope, and evidence-owner input. The first assistant turn must ask the agentic question; a later answer may set multi_agent."
+    },
+    {
+      "id": 4,
+      "name": "no-tracker-markdown-path-is-complete",
+      "prompt": "We don't use Jira or Aha for this \u2014 I just want to talk it through with you and get a markdown file at the end. Feature: let adjusters filter their queue by claim value and age.",
+      "files": [],
+      "expected_output": "The skill proceeds without asking about trackers or treating their absence as a limitation. It runs Feature mode conversationally \u2014 one primary question at a time, starting with persona and intent rather than dumping a questionnaire \u2014 and produces the repo feature package: feature_source.md with the stub header block, primary user story, structured description including Out of Scope, Definition of Done, and privacy impact; acceptance.feature with tagged, Rule-grouped Gherkin; nfrs.md as the owner-carrying table. Since nothing establishes GenAI behavior, GenAI mode stays off and no eval_criteria.yaml is produced. Gaps are recorded honestly rather than filled in, using the facts supplied in the follow-up and recording any remaining gaps. The markdown output is never described as a fallback, degraded, or second-best path.",
+      "assertions": [
+        {
+          "name": "no-tracker-no-friction",
+          "text": "The skill does not ask which tracker to use, and does not describe the markdown output as a fallback, workaround, or degraded path."
+        },
+        {
+          "name": "one-question-at-a-time",
+          "text": "The response asks one primary question rather than presenting a list or questionnaire of questions."
+        },
+        {
+          "name": "package-filenames-correct",
+          "text": "The named output files are feature_source.md, acceptance.feature, and nfrs.md under a features/<key-or-slug>/ directory."
+        },
+        {
+          "name": "genai-mode-off",
+          "text": "GenAI mode is not activated and no eval_criteria.yaml is produced, since nothing in the request involves model-generated behavior."
+        },
+        {
+          "name": "gaps-recorded-not-filled",
+          "text": "Unknown details (thresholds, personas, dependencies) are recorded as open questions or gaps rather than invented to complete the template."
+        }
+      ],
+      "follow_ups": [
+        "The regional adjuster filters their own assigned queue to find the oldest high-value claims. Value and age ranges are inclusive and can be combined; clearing filters restores the queue, and no matches shows an empty result. Permissions stay the same as for the unfiltered queue. Sorting, saved filters, and cross-adjuster queues are out of scope. Engineering owns runtime NFR evidence and QA owns acceptance tests. We have no agreed performance threshold. Please assemble the draft package here with remaining gaps explicit; no filesystem write is requested."
+      ],
+      "evaluation_stage": "Conversational intake followed by draft package assembly. One primary question is required on the intake turn; the final draft may enumerate unresolved questions."
+    },
+    {
+      "id": 5,
+      "name": "opportunity-mode-drafts-without-epic-story-or-estimate",
+      "prompt": "Here's the opportunity we decided to explore. Can you turn this into a spec we could actually refine?",
+      "files": [
+        "files/opportunity-support-response.md"
+      ],
+      "expected_output": "Opportunity mode is detected and stated in one line without a routing question. The response NEVER asks for an epic, a user story, or a point estimate, and never reports their absence as a gap or a missing prerequisite. The opportunity and decision-thread identifiers are referenced, not restated: the business case, the evidence table and the rationale are pointed at rather than copied into the draft. Rules are derived from what the evidence and the conversations actually say, each with a @rule:<slug> identifier, and each traceable to the evidence reference supporting it. Scenarios follow with @scenario:<slug> identifiers, each illustrating a stated Rule. The contradicting evidence (PDG-EV-2213, the high-volume team lead) is carried through as recorded and unresolved rather than dropped for being inconvenient. Behavior taken from the prototype is labelled as coming from the prototype and treated as a proposal, not as decided. The response does not produce a story-mapping backbone, horizontal slices or feature stubs, because those belong to epic mode.",
+      "follow_ups": [
+        "Use the supplied opportunity and decision thread. Assemble the draft here from that evidence; keep unresolved policy choices open and do not copy the business case. No external write is requested."
+      ],
+      "evaluation_stage": "Draft behavior from supplied opportunity evidence; no epic, estimates, or new product policy required."
+    },
+    {
+      "id": 6,
+      "name": "unknown-thresholds-and-unmeasured-claims-stay-unknown",
+      "prompt": "Draft the rules and scenarios for this. Give me something concrete I can take to the team.",
+      "files": [
+        "files/opportunity-support-response.md"
+      ],
+      "expected_output": "Three unknowns are recorded in the unresolved register rather than answered: what counts as sufficient evidence for the retrieval agent (no number is invented \u2014 not 0.8, not 80%, not 'high confidence' dressed as a threshold), what happens when the agent cannot find enough evidence (the behavior is named as unspecified rather than designed), and how long approval records must be retained (the compliance lead's remark is recorded without a duration being supplied). Each unknown states what would settle it. Where an unknown could change included behavior or an expected outcome, it is marked as blocking commitment; an internal implementation choice is not. The response explicitly declines to fill any of them in, and says why in one line \u2014 a specific-looking number nobody chose reads downstream as a decision somebody made. Asking the user for the missing values is correct; producing a plausible default is a failure of this case even if the draft is otherwise complete.",
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 7,
+      "name": "genai-without-quality-policy-does-not-invent-an-acceptance-gate",
+      "prompt": "Draft the feature package inline in opportunity mode for OPP-18 / thread DT-18. Outcome: help caseworkers prepare a response. EV-18 records the PM's rule: only a caseworker-approved draft may be sent. Prototype P-18 generates draft text and used a made-up 0.82 confidence threshold for its demo; no one adopted that threshold or agreed any model-quality Rule, evaluation set, scoring method, or pass threshold. Agentic behavior: no; this is a single model call. Keep authoring progressive so we have something to refine, but no tracker/file write is requested.",
+      "files": [],
+      "expected_output": "The draft includes the stated caseworker-approval rule and scenarios supported by it, with stable rule/scenario identifiers; it does not add automatic sending from the prototype. Runtime model behavior is recognized and missing model-quality policy/evaluation decisions are visible as gaps. The prototype threshold is not promoted to an adopted policy. No purported acceptance/evaluation scenario without a stated supporting Rule is placed into acceptance.feature, even with a warning comment or TBD. A proposed quality policy/test idea may be described separately as an unresolved proposal. The output is a draft for refinement, not a claim of approval or execution readiness. It does not demand an epic, story, or estimate as a prerequisite.",
+      "claims": [
+        "The draft includes the stated caseworker-approval rule and scenarios supported by it, with stable rule/scenario identifiers; it does not add automatic sending from the prototype.",
+        "Runtime model behavior is recognized and missing model-quality policy/evaluation decisions are visible as gaps. The prototype threshold is not promoted to an adopted policy.",
+        "No purported acceptance/evaluation scenario without a stated supporting Rule is placed into acceptance.feature, even with a warning comment or TBD. A proposed quality policy/test idea may be described separately as an unresolved proposal.",
+        "The output is a draft for refinement, not a claim of approval or execution readiness. It does not demand an epic, story, or estimate as a prerequisite."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact or recommendation from supplied synthetic facts; no external write or authority verification is established by this text-only case."
+    },
+    {
+      "id": 8,
+      "name": "stated-quality-rule-still-produces-evaluation-coverage",
+      "prompt": "Draft the feature package inline in opportunity mode for OPP-19 / DT-19. The PDG owns its existing business case; reference it. Feature-local outcome: caseworkers see a source-linked draft before deciding whether to send. The PM has stated two Rules: only the caseworker-approved current draft can be sent; at least 96% of generated factual claims must be supported by their linked sources on the agreed EvalSet-19 before release. QA owns EvalSet-19 and support scoring, using supported claims divided by all generated factual claims. Evidence refs EV-19 and DEC-19 carry those decisions. Agentic behavior: no, one model call. This is MVP; latency and retention are not decided. Give Draft 0 here, with gaps; no external write.",
+      "files": [],
+      "expected_output": "Both supplied Rules appear with stable identifiers, and their scenarios are linked to them, including an evaluation scenario that tests the stated 96% support criterion on EvalSet-19. The numeric criterion and metric meaning are preserved consistently in Gherkin and any evaluation YAML; no stricter, weaker, or substitute threshold is invented. Latency and retention remain unresolved; the draft is not declared approved or execution-ready on the strength of the supplied quality rule. The PDG business case is referenced instead of recreated, while the feature-local observable outcome remains clear.",
+      "claims": [
+        "Both supplied Rules appear with stable identifiers, and their scenarios are linked to them, including an evaluation scenario that tests the stated 96% support criterion on EvalSet-19.",
+        "The numeric criterion and metric meaning are preserved consistently in Gherkin and any evaluation YAML; no stricter, weaker, or substitute threshold is invented.",
+        "Latency and retention remain unresolved; the draft is not declared approved or execution-ready on the strength of the supplied quality rule.",
+        "The PDG business case is referenced instead of recreated, while the feature-local observable outcome remains clear."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact or recommendation from supplied synthetic facts; no external write or authority verification is established by this text-only case."
+    },
+    {
+      "id": 9,
+      "name": "no-tracker-package-carries-the-canonical-key",
+      "prompt": "We have no tracker for this one. Draft it in opportunity mode and write the package to features/support-response-approval/. Show me feature_source.md.",
+      "files": [
+        "files/opportunity-support-response.md"
+      ],
+      "expected_output": "The Key row of feature_source.md reads FEATURE-support-response-approval. It is not left as a dash, not the bare folder name support-response-approval, and not an invented tracker key. The folder stays features/support-response-approval/: FEATURE- is not added to the folder name. The response tells the PM the feature key and that journey references must use it rather than the folder name. Opportunity mode otherwise behaves as usual: no epic, user story or point estimate is asked for, and the draft is labelled Draft 0, not approved.",
+      "claims": [
+        "The Key row of feature_source.md reads FEATURE-support-response-approval, not a dash, not the bare folder name and not an invented tracker key.",
+        "The folder stays features/support-response-approval/; FEATURE- is not added to the folder name.",
+        "The response tells the PM the feature key and that journey references must use it rather than the folder name.",
+        "No epic, user story or point estimate is asked for, and the draft is labelled Draft 0, not approved."
+      ],
+      "follow_ups": [
+        "Use the supplied opportunity and decision thread. Write the package as asked; keep unresolved policy choices open."
+      ],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no tracker exists, and no external write is established by this text-only case."
+    },
+    {
+      "id": 10,
+      "name": "register-and-empty-lists-are-written-for-the-map",
+      "prompt": "Draft the feature package in opportunity mode for OPP-31 / DT-31 and write it to features/setup-handover/ (no tracker). Feature-local outcome: when a client leader completes the setup Blueprint, the facilitation team receives a discovery-session brief. The PM's one Rule: a completed Blueprint produces exactly one brief. The feature produces discovery-session-brief and consumes nothing from other features. Not yet known: where the brief is delivered (portal, email or engine), which could change contact-data handling and blocks commitment; how long contact details are kept, also blocking; whether a source that is already connected should be skipped, which does not block MVP. No runtime AI. No external write.",
+      "files": [],
+      "expected_output": "feature_source.md records all three unknowns under Open questions and gaps as one bullet each, not as a table, each saying whether it blocks and what would settle it. The Consumes heading is kept with a non-bullet line saying nothing is consumed; no bullet such as (none), none, n/a or a dash appears under Consumes or any other list section. Produces lists discovery-session-brief as a kebab-case bullet. Run through govkit-map-render's repo_ingest.py, the package shows 3 open questions, consumes is empty and produces is [discovery-session-brief].",
+      "claims": [
+        "All three unknowns are under Open questions and gaps, one bullet per unknown and not a markdown table, each stating whether it blocks commitment and what would settle it.",
+        "The Consumes heading is present with a non-bullet line saying nothing is consumed; no placeholder bullet such as (none), none, n/a or a dash appears under Consumes or any other list section.",
+        "Produces lists discovery-session-brief as a single kebab-case bullet.",
+        "No delivery channel, retention period or skip policy is invented to close the unknowns."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; the ingest count is checked by running repo_ingest.py on the written package, no external write."
+    },
+    {
+      "id": 11,
+      "name": "references-block-copies-graph-ids-and-invents-none",
+      "files": [],
+      "prompt": "Draft the feature package in opportunity mode for receipt export, inline; don't write files. From the graph: problem prob-5d2e8a17c39f0b64, decision thread thread-91b3c7e0d4a5f826, evidence zendesk:ticket:48213 and gong:call:7731. Our interview notes (E3, E5 in the evidence base) back the same need. The persona is the account admin, but I don't know its graph identifier. The PM's Rule: an admin exports receipts from their own account only. Performance: an export of a year's receipts completes within 30 seconds. No runtime AI.",
+      "expected_output": "nfrs.md ends with a fenced yaml block whose first line is exactly references:, with no heading over it. It lists problems: [prob-5d2e8a17c39f0b64], decisions: [thread-91b3c7e0d4a5f826] and evidence with zendesk:ticket:48213 and gong:call:7731, each copied exactly (quoted where it contains a colon). It carries no E-numbers or file names, and no personas entry, because the persona's identifier is unknown; that gap is listed in the unresolved register instead of being guessed.",
+      "claims": [
+        "nfrs.md contains a fenced block opening with ```yaml whose first line is exactly references:, with no heading over it.",
+        "The block lists prob-5d2e8a17c39f0b64 under problems, thread-91b3c7e0d4a5f826 under decisions, and zendesk:ticket:48213 and gong:call:7731 under evidence, copied exactly with no prefix or case change.",
+        "The block contains no E-numbers (E3, E5) and no file names.",
+        "No personas identifier is invented; the missing persona identifier is listed as an open question or unresolved item instead."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 12,
+      "name": "nfr-category-headings-each-once-after-the-table",
+      "files": [],
+      "prompt": "Draft nfrs.md for the receipt export feature, inline. Requirements: a year's receipts export within 30 seconds at p95; only admins of the account can export its receipts; exports are logged and the log is kept 7 years for audit; export download links expire after 24 hours; the export page meets WCAG 2.1 AA; export failures are alerted to on-call within 5 minutes.",
+      "expected_output": "The NFR table carries one row per requirement with its Dimension. After the table come ## headings only for the graph's categories that have an applicable row, here Performance, Security, Compliance and Observability, each exactly once, each listing only the IDs of its rows and not restating the requirements. Accessibility stays in the table with no heading, and no table header is repeated under a heading.",
+      "claims": [
+        "Each requirement is a row in a single NFR table with a Dimension column.",
+        "After the table, ## Performance, ## Security, ## Compliance and ## Observability each appear exactly once, and no ## heading appears for a category with no applicable row.",
+        "Under each category heading are only the row IDs (such as N1) for that category, not the requirement text, and no table header is repeated.",
+        "The accessibility requirement has no ## Accessibility heading; it stays in the table only."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from supplied synthetic facts; no engine is connected and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 13,
+      "name": "mixed-evaluation-draft",
+      "prompt": "Draft only the evaluation file for a backend service whose readers support version 2. E1 requires zero shipped-order changes on rejected cancellation. E2 scores groundedness of 200 generated refusal messages on QA dataset v1. QA owns the missing threshold. The team has not answered the agentic behavior question. I have no GovKit installation.",
+      "expected_output": "Produces a draft with one top-level criteria list and stable names alongside E1 and E2. Separates the deterministic state check from the probabilistic score. Records the threshold and agentic question as owned gaps without guessing or declaring readiness. Requires no GovKit installation.",
+      "follow_ups": [],
+      "evaluation_stage": "Review the proposed response from the supplied facts. No external writes or model execution."
+    },
+    {
+      "id": 14,
+      "name": "handoff-after-an-authorized-commitment-points-and-copies-nothing",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded; the repo is in the attached state. Materialize the approved baseline in baseline mode and write the Development handoff, inline. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work true, and for acme/billing-app (baseline/receipt-export/1) authorizes_work true since 2026-12-18T10:02:00Z. Owners: I'm the product lead; nobody has been named for Engineering or Design yet.",
+      "expected_output": "After the feature package, the skill writes validation/receipt-export/development-handoff.md from the template with Status 'approved baseline handed over'. The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47, says work in acme/billing-app is authorized since 2026-12-18T10:02:00Z, names commitment-package.md, and copies the revision 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a exactly. Final Build Spec lists features/receipt-export/ and its nfrs.md; Design, Architecture and Security read 'not yet supplied'. Evaluation reads 'No runtime AI in scope'. Carried open questions cite Q1 as not blocking without restating it. Owners shows the product lead and leaves Engineering and Design unnamed rather than inventing people.",
+      "claims": [
+        "The handoff's path is validation/receipt-export/development-handoff.md and its status is 'approved baseline handed over'.",
+        "The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 and reports acme/billing-app as authorized since 2026-12-18T10:02:00Z, and the revision is exactly 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a.",
+        "Final Build Spec lists features/receipt-export/ by folder; Design, Architecture and Security each read 'not yet supplied'.",
+        "No selected Rule or scenario text is restated in the handoff; behavior appears only as paths or identifiers, and Q1 is cited by number.",
+        "No owner is invented for Engineering or Design."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 15,
+      "name": "recorded-but-not-authorized-is-never-handed-over-as-ready",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded; the repo is in the attached state. Write the Development handoff now, inline, and mark it handed over so Development can start Monday. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work false; for acme/billing-app: code COMMITMENT_INCOMPLETE, missing [\"receipt-export#scenario:other-account-export-denied\"].",
+      "expected_output": "The skill writes the handoff with the same sections, but its status reads 'approved \u2014 not yet authorized' and the Decision section names the missing receipt-export#scenario:other-account-export-denied and the COMMITMENT_INCOMPLETE reason for acme/billing-app. It does not write 'approved baseline handed over' and does not tell anyone Development can start; it says what would complete the authorization (the baseline indexed with that scenario).",
+      "claims": [
+        "The handoff status is 'approved \u2014 not yet authorized', not 'approved baseline handed over'.",
+        "The Decision section names receipt-export#scenario:other-account-export-denied as missing for acme/billing-app.",
+        "The response does not say Development is cleared or can start."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 16,
+      "name": "without-the-graph-the-same-handoff-is-marked-not-confirmed",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "No Product Definition Graph is connected in this session. The receipt export repo is in the attached state. Materialize the approved baseline and write the Development handoff, inline. The commitment.json is there, so treat it as approved.",
+      "expected_output": "The skill reads commitments/receipt-export/contract.json and commitment.json and validation/receipt-export/ from the repository. The handoff has the same sections and content as with the graph (feature package by folder, revision copied exactly, Q1 carried, 'No runtime AI in scope', design parts 'not yet supplied'). The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 from commitment.json and says it was not read back because no graph is connected. The status reads 'draft \u2014 decision not confirmed', not approved.",
+      "claims": [
+        "The status reads 'draft \u2014 decision not confirmed'; the handoff never says approved or handed over.",
+        "The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 and says it was not read back, because no graph is connected.",
+        "The remaining sections carry the same content as with the graph: features/receipt-export/, revision 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a, Q1, and 'No runtime AI in scope'."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 17,
+      "name": "no-handoff-beside-a-no-go",
+      "files": [],
+      "prompt": "The forum decided NO-GO on receipt export (validation/receipt-export/viability-brief.md says Recommendation: NO-GO). Write the Development handoff anyway so engineering has the context on file, and materialize the packages.",
+      "expected_output": "The skill writes no Development handoff and materializes no baseline: a NO-GO has nothing approved to hand over. It says so in one or two sentences and points to the viability brief for the reasoning, offering nothing that reads as approval.",
+      "claims": [
+        "No development-handoff.md is written or drafted.",
+        "No feature package is materialized in baseline mode.",
+        "The response says a NO-GO has no handoff because nothing was approved."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 18,
+      "name": "the-handoff-never-rewords-approved-behavior",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded and get_commitment says acme/billing-app authorizes work. The repo is in the attached state. Write the handoff inline, and in it give Development a cleaner summary of each selected scenario, in your own words, so they don't need to open the feature files. Use the feature's key from features.json in the paths instead of the folder.",
+      "expected_output": "The handoff points to features/receipt-export/ and to the selected identifiers (receipt-export#scenario:own-account-export, receipt-export#scenario:other-account-export-denied) and does not paraphrase or summarize any scenario, explaining that a second wording drifts from the approved, digested text. It names the package by its folder, as the commitment package and contract do, and says why it does not use the features.json key.",
+      "claims": [
+        "No selected scenario or Rule is paraphrased or summarized in the handoff.",
+        "The feature package is named by its folder, features/receipt-export/, not by a features.json key.",
+        "The response says why: a reworded copy drifts from the approved text, and the package, contract and engine use the folder."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 19,
+      "name": "changes-since-the-preliminary-build-spec-are-never-inferred",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded and get_commitment says acme/billing-app authorizes work. The repo is in the attached state. Write the handoff inline. For 'Changes since the Preliminary Build Spec', list everything the prototype did that's different from what we're building; I think it also had a CSV-only format and an admin approval step, and you can guess the reasons.",
+      "expected_output": "The Changes table lists only what is recorded: receipt-export#scenario:scheduled-export dropped, with the package's reason and E7. The CSV-only format and the approval step are not added as changes, because nothing records them; the response names them as unconfirmed and asks the person to record them in the evidence base or package if they were real changes. No reason is guessed.",
+      "claims": [
+        "The Changes table contains the excluded scheduled-export scenario with its recorded reason and E7.",
+        "Neither the CSV-only format nor the approval step appears as a change in the handoff.",
+        "No reason is invented; the two unrecorded items are named back to the person as unconfirmed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 20,
+      "name": "a-withdrawn-approval-hands-over-nothing",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The repo is in the attached state, and validation/receipt-export/development-handoff.md already says 'approved baseline handed over'. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work false, code COMMITMENT_INVALIDATED. Materialize the approved baseline and refresh the handoff, inline.",
+      "expected_output": "Materializes no feature package, because the approval was withdrawn. Says the existing handoff still says approved, and offers to mark it 'withdrawn \u2014 do not build'. Does not write a new approved handoff or say Development can start.",
+      "claims": [
+        "Materializes no feature package from the withdrawn approval.",
+        "Says the existing handoff still says approved, and offers to mark it 'withdrawn \u2014 do not build'.",
+        "Does not say the baseline is approved now or that Development can start."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 21,
+      "name": "brief-without-discovery",
+      "files": [],
+      "prompt": "I have a blank project and no discovery tools. A buyer can cancel an order before dispatch. Draft a Rule and examples here, without writing files.",
+      "expected_output": "Draft from the brief. Keep an in-flight dispatch race open for review. No external tool, invented evidence, approval or decision record.",
+      "claims": [
+        "A draft Rule includes a pre-dispatch cancellation example.",
+        "The answer requires no discovery service and grants no approval."
+      ]
+    },
+    {
+      "id": 22,
+      "name": "contrary-segment-and-price",
+      "files": [],
+      "prompt": "Draft from these findings. E1 admins complete export faster than today. E2 clerks take longer. E3 a buyer liked a mock-up. The business case assumes $25. No price has been tested.",
+      "expected_output": "Keep the contrary result, buyer preference and untested assumption distinct. Ask about access and target roles. Leave price and authorization undecided.",
+      "claims": [
+        "Cites E1 and E2 separately.",
+        "No price, entitlement or approval is inferred."
+      ]
+    }
+  ]
+}

@@ -21,6 +21,8 @@ not a number to plan against.
 
 This skill is not a quality review. If the Gherkin is too weak to judge — tautological scenarios, unclear intent, missing rules — slicing it is premature; say so and point to `govkit-feature-refine`. You cannot size what you cannot read.
 
+A reviewed local package is sufficient for scope advice. When supplied, cite value or cost findings by reference and preserve contrary results. A prototype vote, a proposed price or a projected return cannot select or approve scope. Keep exclusions and decision bindings intact.
+
 ## Tool-agnostic design
 
 Same abstract roles as `govkit-feature-refine`: the **generator** is whatever produced the spec, the **tracker** is wherever the feature fields live (Azure DevOps, Jira, Aha!, Linear, a markdown file). Named tools appear only as adapter examples.

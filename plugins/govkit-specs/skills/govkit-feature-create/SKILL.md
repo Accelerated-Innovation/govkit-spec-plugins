@@ -1,6 +1,6 @@
 ---
 name: govkit-feature-create
-description: "Draft the behavior from an opportunity: author new Rules, Gherkin scenarios, and feature packages from opportunities or feature briefs; on the legacy route, decompose an epic; or materialize an approved baseline unchanged. Use for creating specifications. Existing-spec review belongs to refine; application implementation is outside this skill."
+description: "Draft Rules, Gherkin scenarios and feature packages from a brief or evidence. Decompose an epic or materialize an approved baseline unchanged and write the Development handoff. Use for creating specifications. Existing-spec review belongs to refine; application implementation is outside this skill."
 ---
 
 # GovKit Feature Create — Drafting Behavior and Feature Authoring
@@ -15,7 +15,7 @@ Four modes, one skill:
 - **Opportunity mode** — draft Rules and scenarios from an evidence-backed
   opportunity. No epic, no user story, no estimate.
 - **Baseline mode** — materialize behavior an approved commitment already selected, without
-  changing it.
+  changing it, then prepare the Development handoff.
 - **Epic mode** *(legacy)* — lightweight story mapping to derive a feature set from a tracker epic.
 - **Feature mode** — flesh out a single feature: structured description, tagged Gherkin, NFRs,
   Definition of Done, privacy.
@@ -92,7 +92,7 @@ Do not use it for:
 Everything is optional. Accept any of:
 
 - An opportunity or problem reference from the Product Definition Graph, with its evidence links
-- An approved commitment contract (`commitments/<key>/contract.json`)
+- For baseline mode only, a commitment contract (`commitments/<key>/contract.json`), its package and the recorded decision reference if available
 - An epic record (pasted, from a file, or fetched via a tracker MCP) — legacy route
 - A feature record or stub to flesh out
 - A rough description in the PM's own words, with no record anywhere
@@ -139,6 +139,8 @@ somebody made, which is worse than a blank.
 |---|---|
 | `../../references/gherkin-authoring-standard.md` | **The shared Gherkin authoring standard.** BRIEF, explicit rules, scenario isolation, provenance, automation suitability, deterministic checks vs aggregate evaluations. Read before Step F6 and F7 — it is what the gates judge your Gherkin against. |
 | `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` identifier convention, and "Feature keys". Read before writing Gherkin and before naming a package folder. |
+| `../../references/commitment-contract.md` | Contract fields, bound revisions and decision ID. Read before B1 only. |
+| `references/development-handoff.md` | Development handoff template, sources and status table. Read before B5 only. |
 | `references/story-mapping.md` | Backbone construction, horizontal slicing, feature candidate patterns, the overlap and vertical-slice checks. Read before Epic mode. |
 | `references/feature-template.md` | The feature package templates: `feature_source.md` structure, `nfrs.md` table, DoD checklist, privacy section, `eval_criteria.yaml`. Read before Feature mode. |
 | `references/gherkin-tagging.md` | Gherkin structure rules, the tag vocabulary, automatic tag assignment, and the validation checks. Read before writing any Gherkin. |
@@ -172,8 +174,7 @@ describe, or a request to "turn this into a spec" with no tracker record anywher
 **Baseline signals** — an approved commitment, a `contract.json`, or a request to "materialize",
 "materialize the approved specification", or "set up the package for this commitment". Say:
 
-> That behavior is already approved. I'll materialize exactly what the baseline selected —
-> anything missing becomes a change question, not an edit.
+> I’ll check the decision and its exact scope first. Any change needs separate review.
 
 A request to implement application code belongs to the coding workflow. This
 mode only prepares the approved specification package; do not substitute it for
@@ -259,6 +260,16 @@ opportunity's existing outcome where that already expresses the result; do not
 add a second editable business-case section. Rule-to-evidence tables carry source
 references and the inference made, not copies of interview counts or telemetry
 findings maintained by the source owner.
+
+**Optional evidence.** Start with the user's brief when that is all you have. A local
+`validation/<opportunity>/evidence-base.md` or a supplied summary can add evidence
+by reference. Keep observations separate from proposed Rules. Compare the outcome
+to today's alternative by segment, including contrary results. Prototype preferences,
+willingness to pay and a modeled business case answer different questions. Keep
+assumptions, costs and untested prices explicit. Never infer a requirement, threshold,
+permission or GO from them. Cite only relevant finding IDs and paths. Leave raw
+session notes, personal data and commercial details with their owner. Keep trial
+criteria separate from reviewed feature evaluation criteria.
 
 ### Step O2 — Name the outcome and the actors
 
@@ -367,12 +378,56 @@ Which shared Feature-mode steps run:
 # Baseline mode — materializing approved behavior
 
 An approved commitment already decided what gets built. This mode writes the package for it and
-**changes nothing about what was approved**.
+**changes nothing about what was approved**, then writes the Development handoff.
 
-### Step B1 — Read the baseline, do not re-derive it
+**Only after a GO.** A recommendation, file, tag or pasted status cannot establish
+authority. This reader never records an approval. Ordinary briefs skip B1–B5.
+If `validation/<opportunity>/viability-brief.md` recommends NO-GO or REVISE,
+materialize nothing and write no handoff: nothing was approved to hand over. Say so in one line
+and point to the brief.
 
-Resolve the selected Rules and scenarios from the baseline's references. Materialize them as
-written.
+### Step B1 — Confirm the decision, then read the baseline
+
+**Confirm the decision before writing anything.** The commitment has a folder: `commitments/<opportunity>/`,
+or `commitments/<opportunity>-<n>/` when a replacement binds baseline tag `<n>`. Use the one for the
+baseline tag in the commitment package. Read the commitment id from its `commitment.json`, and call
+`get_commitment` with it:
+
+| What you find | What to do |
+|---|---|
+| No `commitment.json` | No decision is recorded. Materialize nothing. Only on explicit request, go directly to B5 for an awaiting-decision draft |
+| Invalidated: the approval was withdrawn | Materialize nothing. If a handoff exists, it still says approved: go to "When an approval is withdrawn", in B5 |
+| Superseded: a newer approval replaced it | Stop using this selection. Obtain the successor package for the same opportunity and restart B1 with its own folder and ID |
+| It can't be read | Disclose the failure. A verified local snapshot can support only an unconfirmed draft. Never switch the project to local approval |
+| Not found, unapproved, conflicting ID or wrong scope | Stop and return the discrepancy to the decision owner |
+| Current recorded GO | Keep each repository's answer for B5 after checking the bindings below |
+
+**Check the bindings.** Match the package, contract and decision to the same
+opportunity and thread. Check the baseline tag and full commit per repository.
+For a fresh read, match `commitment_id`, `opportunity_ref`, GovKit's canonical
+`baseline_digest` and each `repositories` entry. Require exactly one answer for
+each bound repository, with matching tag and commit. An omitted, duplicate,
+contradictory or stale answer cannot establish authority. A status of
+`incomplete` means a recorded decision with work still blocked. A missing or
+malformed decision reference cannot be repaired by guessing another ID.
+
+**Read the baseline exactly.**
+Resolve the selected Rules and scenarios from the contract's references, at the revision it
+binds. Materialize them as written. With no graph connected, read them from the repository
+("Without the graph", below).
+
+**Check the entire reviewed selection before writing.** Use the actual source key,
+package folder and explicit Rule or scenario tag. Tracker and map keys can differ.
+Require exactly one match per ref, including when a slug occurs in two packages.
+Check exclusions, blocking questions, required evaluation links and every approved
+input, including files outside the package. Resolve each source at its bound
+revision. Run `scripts/check_bound_files.py CONTRACT --source KEY=CHECKOUT` with
+one mapping per source to compare package bytes. Use `govkit validate-contract
+--target CHECKOUT --contract CONTRACT --source KEY=CHECKOUT` with GovKit's baseline
+extra for canonical behavior checks. These checks are independent of authorization.
+Stop on unresolved IDs, unavailable commits, missing files or differences. Return
+proposed changes to the owner for review and a new binding. Never substitute the
+current branch or regenerate an approved file.
 
 **Do not improve them.** Not the wording of an approved `Then`, not an `Examples` row, not a
 missing edge case you can see. The baseline's digest binds the exact text; changing it under a
@@ -399,16 +454,60 @@ The package states which behavior the baseline selected, which it excluded and w
 of its own contents are derived rather than approved (tests, implementation notes, structure).
 A reader must be able to tell the committed behavior from the packaging around it.
 
-### Step B4 — Write the package, then stop
+### Step B4 — Write the package
 
-Write the feature package per `references/feature-template.md`, then **end**. Baseline mode is
-complete here. As in O7, with no tracker key the **Key** row reads `FEATURE-<folder>`, and you
-name that key to the PM.
+Reuse the existing bound package unchanged. For a requested copy into a new
+destination, preserve the approved bytes and keep any derived notes separate.
+Use `references/feature-template.md` only for unbound packaging. As in O7, with no tracker key the
+**Key** row reads `FEATURE-<folder>`, and you name that key to the PM. Then go to B5.
 
 **Feature mode does not run after this.** Not F6 and not F7 above all: "enumerate the business
 rules this feature enforces" and "write the acceptance criteria" would re-elicit behavior a
 commitment already decided, and re-eliciting approved behavior is how it gets reworded into
 something subtly different by a conversation nobody recorded as a change.
+
+### Step B5 — Write the Development handoff, then stop
+
+Write `validation/<opportunity>/development-handoff.md` from `references/development-handoff.md`,
+beside the evidence base, viability brief and commitment package. It is the one document
+Development starts from: an index that points to the packages and the Validate documents and
+copies none of them. Then **end**; baseline mode is complete.
+
+1. **Use the decision B1 confirmed.** Without a recorded one, write the handoff only if the person
+   wants the draft, with the status "draft — awaiting decision".
+2. **Check a fresh `get_commitment` response** as in B1. Use "approved baseline
+   handed over" only for status `authorizing` with `authorizes_work: true` overall
+   and for every repository, each with a time and no contrary code or missing IDs.
+   For a confirmed but incomplete approval use "approved — not yet authorized".
+   Name the code and missing IDs for each affected repository. Work remains blocked.
+   If the ID exists but the read fails, use "draft — decision not confirmed" and
+   explain why. With no graph connected, follow "Without the graph" below.
+3. **Fill each part from its source,** as the template's "Where each part comes from" says. Name
+   each package by its folder, `features/<folder>/`. Copy the revision and the commitment id
+   exactly. A design, architecture or security part nobody has supplied reads "not yet supplied";
+   an owner nobody has named stays blank.
+4. **Point, never restate.** A Rule, a scenario, a finding or an open question appears as a path,
+   an identifier or a number. Asked to summarize or reword the approved behavior "so Development
+   doesn't have to open the files", decline in one line: a second wording drifts from the text the
+   approval's digest binds. A gap found while writing is a change request, as in B2, never an edit.
+5. **Check and report.** Check against the template and request any project-specific
+   format check from the validation owner. A format check cannot authorize work.
+   This handoff never issues a Development Token. Report the handoff's path and its status
+   in one line.
+
+**When an approval is withdrawn.** An existing handoff goes on saying "approved" until someone changes it.
+Offer to update it, and on the person's yes change two things only: the status to "withdrawn — do not
+build", and the whole Authorization entry, with any lines that continue it, to "withdrawn —
+COMMITMENT_INVALIDATED". Keep the rest as the record of
+what was handed over, and say Development has to be told. When an approval is **replaced**, write the
+handoff again only after B1 verifies the successor and the owner confirms replacement.
+
+**Baseline restrictions take precedence over every shared step.** Keep a discovered
+privacy scenario, constraint, tag, criterion or other change in a separate proposal
+for review. Never change the approved files in place to meet an authoring checklist.
+When no decision is recorded, an explicitly requested awaiting-decision draft
+uses "awaiting decision" and "not read back — no decision recorded". It changes
+no packages and makes no approval claim.
 
 Which shared steps run, and which never do:
 
@@ -417,10 +516,39 @@ Which shared steps run, and which never do:
 | F5 Structured description | Runs — describes the package, not the behavior |
 | F8 NFRs, F9 DoD, F10 Privacy | Run **only** for constraints the baseline did not select; approved ones are materialized as written |
 | F11 Overlap check | Runs |
-| F12 Summary and write | Runs |
+| F12 Summary and write | Runs, before B5 writes the handoff |
 | F1 Personas, F2 Intent and size | Do not run — settled at commitment |
 | F3/F4 User stories | Do not run |
 | **F6 Business rules, F7 Acceptance criteria** | **Never run.** The baseline already decided them |
+
+---
+
+# Without the graph — reading the repository instead
+
+A plain brief supports a draft without a graph, tracker, validation folder or
+prior decision. Ask for missing facts only when they affect the work. For supplied
+evidence or a baseline, use the following sources and disclose unavailable checks.
+
+| Fact | With the graph | Without it |
+|---|---|---|
+| Problem, decision thread, evidence | The graph | `validation/<opportunity>/evidence-base.md`: identifiers copied exactly as written there, findings cited by `E` number |
+| Personas | The graph | The evidence base; otherwise a role name |
+| Selected and excluded behavior, bound revision | The contract, resolved against the graph's baseline | `contract.json` in the commitment's folder (Step B1), and the packages under `features/` at the contract's revision |
+| Commitment id | `commitment.json` in the same folder | The same file |
+| Whether the commitment authorizes work | `get_commitment` | Not known |
+
+**Opportunity mode.** A graph identifier the evidence base does not hold is left out of the
+references block and named in the unresolved register, as in O1. Never write one from memory or
+from a similar opportunity.
+
+**Baseline mode.** Read each selected package at the bound revision (for example
+`git show <revision>:features/<folder>/acceptance.feature`). If the checkout does not have that
+revision, say so and stop; never materialize from another revision. The handoff has the same
+parts and content as with the graph. Its Decision cites the id from `commitment.json`, its
+Authorization reads "not read back — no graph connected", and its status is "draft — decision
+not confirmed": a `commitment.json` says which id the engine returned, not that it authorizes
+work. Say what would confirm it: reading the commitment back once the graph is connected, then
+updating the status.
 
 ---
 

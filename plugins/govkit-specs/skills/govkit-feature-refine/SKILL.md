@@ -21,6 +21,8 @@ Use this skill to:
 - Produce a readiness signal and Development Token recommendation
 - Create improvement notes for the generator
 
+Check the draft against the supplied brief or local package. When findings are supplied, preserve contradictory results by segment and distinguish observed outcomes from prototype preferences and pricing assumptions. Return missing decisions to the owner. Keep raw session records and business cases outside the feature.
+
 ## Tool-agnostic design
 
 This skill runs regardless of the tools a team uses to create or store feature specs. It uses two abstract roles:

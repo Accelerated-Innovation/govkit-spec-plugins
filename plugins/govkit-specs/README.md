@@ -1,5 +1,8 @@
 # GovKit specification skills
 
+Install from Claude Code with `/plugin install govkit-specs --marketplace Accelerated-Innovation/govkit-spec-plugins`
+or use the [terminal instructions](https://github.com/Accelerated-Innovation/govkit-spec-plugins#install).
+
 Run a command from a Claude Code project session. Select the action you need. An epic is optional, and drafting or reviewing a package never authorizes a release.
 
 | Skill | What it produces |

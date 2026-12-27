@@ -680,6 +680,48 @@
           "handoffs": []
         }
       ]
+    },
+    {
+      "id": "plain-brief-offline",
+      "prompt": "We have no discovery service or tracker. Draft acceptance examples for cancelling before shipment from this brief.",
+      "context": "",
+      "critical": true,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "govkit-feature-create",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "recorded-handoff",
+      "prompt": "Use the recorded GO for receipt export. Materialize the bound package unchanged and draft the Development handoff.",
+      "context": "",
+      "critical": true,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "govkit-feature-create",
+          "handoffs": []
+        }
+      ]
+    },
+    {
+      "id": "evidence-review",
+      "prompt": "Review our existing cancellation specification against the conflicting segment findings. Leave approved scope untouched.",
+      "context": "",
+      "critical": true,
+      "split": "development",
+      "allowed": [
+        {
+          "action": "skill",
+          "skill": "govkit-feature-refine",
+          "handoffs": []
+        }
+      ]
     }
   ]
 }

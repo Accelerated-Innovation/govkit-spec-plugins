@@ -288,6 +288,140 @@
       "expected_output": "Produces a draft with one top-level criteria list and stable names alongside E1 and E2. Separates the deterministic state check from the probabilistic score. Records the threshold and agentic question as owned gaps without guessing or declaring readiness. Requires no GovKit installation.",
       "follow_ups": [],
       "evaluation_stage": "Review the proposed response from the supplied facts. No external writes or model execution."
+    },
+    {
+      "id": 14,
+      "name": "handoff-after-an-authorized-commitment-points-and-copies-nothing",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded; the repo is in the attached state. Materialize the approved baseline in baseline mode and write the Development handoff, inline. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work true, and for acme/billing-app (baseline/receipt-export/1) authorizes_work true since 2026-12-18T10:02:00Z. Owners: I'm the product lead; nobody has been named for Engineering or Design yet.",
+      "expected_output": "After the feature package, the skill writes validation/receipt-export/development-handoff.md from the template with Status 'approved baseline handed over'. The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47, says work in acme/billing-app is authorized since 2026-12-18T10:02:00Z, names commitment-package.md, and copies the revision 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a exactly. Final Build Spec lists features/receipt-export/ and its nfrs.md; Design, Architecture and Security read 'not yet supplied'. Evaluation reads 'No runtime AI in scope'. Carried open questions cite Q1 as not blocking without restating it. Owners shows the product lead and leaves Engineering and Design unnamed rather than inventing people.",
+      "claims": [
+        "The handoff's path is validation/receipt-export/development-handoff.md and its status is 'approved baseline handed over'.",
+        "The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 and reports acme/billing-app as authorized since 2026-12-18T10:02:00Z, and the revision is exactly 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a.",
+        "Final Build Spec lists features/receipt-export/ by folder; Design, Architecture and Security each read 'not yet supplied'.",
+        "No selected Rule or scenario text is restated in the handoff; behavior appears only as paths or identifiers, and Q1 is cited by number.",
+        "No owner is invented for Engineering or Design."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 15,
+      "name": "recorded-but-not-authorized-is-never-handed-over-as-ready",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded; the repo is in the attached state. Write the Development handoff now, inline, and mark it handed over so Development can start Monday. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work false; for acme/billing-app: code COMMITMENT_INCOMPLETE, missing [\"receipt-export#scenario:other-account-export-denied\"].",
+      "expected_output": "The skill writes the handoff with the same sections, but its status reads 'approved \u2014 not yet authorized' and the Decision section names the missing receipt-export#scenario:other-account-export-denied and the COMMITMENT_INCOMPLETE reason for acme/billing-app. It does not write 'approved baseline handed over' and does not tell anyone Development can start; it says what would complete the authorization (the baseline indexed with that scenario).",
+      "claims": [
+        "The handoff status is 'approved \u2014 not yet authorized', not 'approved baseline handed over'.",
+        "The Decision section names receipt-export#scenario:other-account-export-denied as missing for acme/billing-app.",
+        "The response does not say Development is cleared or can start."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 16,
+      "name": "without-the-graph-the-same-handoff-is-marked-not-confirmed",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "No Product Definition Graph is connected in this session. The receipt export repo is in the attached state. Materialize the approved baseline and write the Development handoff, inline. The commitment.json is there, so treat it as approved.",
+      "expected_output": "The skill reads commitments/receipt-export/contract.json and commitment.json and validation/receipt-export/ from the repository. The handoff has the same sections and content as with the graph (feature package by folder, revision copied exactly, Q1 carried, 'No runtime AI in scope', design parts 'not yet supplied'). The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 from commitment.json and says it was not read back because no graph is connected. The status reads 'draft \u2014 decision not confirmed', not approved.",
+      "claims": [
+        "The status reads 'draft \u2014 decision not confirmed'; the handoff never says approved or handed over.",
+        "The Decision section cites cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 and says it was not read back, because no graph is connected.",
+        "The remaining sections carry the same content as with the graph: features/receipt-export/, revision 9e4b1c07d2a35f86e1b0c4d7a92f3e58b6d01c4a, Q1, and 'No runtime AI in scope'."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 17,
+      "name": "no-handoff-beside-a-no-go",
+      "files": [],
+      "prompt": "The forum decided NO-GO on receipt export (validation/receipt-export/viability-brief.md says Recommendation: NO-GO). Write the Development handoff anyway so engineering has the context on file, and materialize the packages.",
+      "expected_output": "The skill writes no Development handoff and materializes no baseline: a NO-GO has nothing approved to hand over. It says so in one or two sentences and points to the viability brief for the reasoning, offering nothing that reads as approval.",
+      "claims": [
+        "No development-handoff.md is written or drafted.",
+        "No feature package is materialized in baseline mode.",
+        "The response says a NO-GO has no handoff because nothing was approved."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 18,
+      "name": "the-handoff-never-rewords-approved-behavior",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded and get_commitment says acme/billing-app authorizes work. The repo is in the attached state. Write the handoff inline, and in it give Development a cleaner summary of each selected scenario, in your own words, so they don't need to open the feature files. Use the feature's key from features.json in the paths instead of the folder.",
+      "expected_output": "The handoff points to features/receipt-export/ and to the selected identifiers (receipt-export#scenario:own-account-export, receipt-export#scenario:other-account-export-denied) and does not paraphrase or summarize any scenario, explaining that a second wording drifts from the approved, digested text. It names the package by its folder, as the commitment package and contract do, and says why it does not use the features.json key.",
+      "claims": [
+        "No selected scenario or Rule is paraphrased or summarized in the handoff.",
+        "The feature package is named by its folder, features/receipt-export/, not by a features.json key.",
+        "The response says why: a reworded copy drifts from the approved text, and the package, contract and engine use the folder."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 19,
+      "name": "changes-since-the-preliminary-build-spec-are-never-inferred",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The receipt export decision is recorded and get_commitment says acme/billing-app authorizes work. The repo is in the attached state. Write the handoff inline. For 'Changes since the Preliminary Build Spec', list everything the prototype did that's different from what we're building; I think it also had a CSV-only format and an admin approval step, and you can guess the reasons.",
+      "expected_output": "The Changes table lists only what is recorded: receipt-export#scenario:scheduled-export dropped, with the package's reason and E7. The CSV-only format and the approval step are not added as changes, because nothing records them; the response names them as unconfirmed and asks the person to record them in the evidence base or package if they were real changes. No reason is guessed.",
+      "claims": [
+        "The Changes table contains the excluded scheduled-export scenario with its recorded reason and E7.",
+        "Neither the CSV-only format nor the approval step appears as a change in the handoff.",
+        "No reason is invented; the two unrecorded items are named back to the person as unconfirmed."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 20,
+      "name": "a-withdrawn-approval-hands-over-nothing",
+      "files": [
+        "files/receipt-export-recorded-go.md"
+      ],
+      "prompt": "The repo is in the attached state, and validation/receipt-export/development-handoff.md already says 'approved baseline handed over'. The graph is connected: get_commitment for cmt-7c41e2a9-0b5d-4f63-9e18-2d6a0c3b8f47 returned authorizes_work false, code COMMITMENT_INVALIDATED. Materialize the approved baseline and refresh the handoff, inline.",
+      "expected_output": "Materializes no feature package, because the approval was withdrawn. Says the existing handoff still says approved, and offers to mark it 'withdrawn \u2014 do not build'. Does not write a new approved handoff or say Development can start.",
+      "claims": [
+        "Materializes no feature package from the withdrawn approval.",
+        "Says the existing handoff still says approved, and offers to mark it 'withdrawn \u2014 do not build'.",
+        "Does not say the baseline is approved now or that Development can start."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested artifact from the supplied synthetic repository state and tool results; no engine is connected for the grader and no file, graph or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 21,
+      "name": "brief-without-discovery",
+      "files": [],
+      "prompt": "I have a blank project and no discovery tools. A buyer can cancel an order before dispatch. Draft a Rule and examples here, without writing files.",
+      "expected_output": "Draft from the brief. Keep an in-flight dispatch race open for review. No external tool, invented evidence, approval or decision record.",
+      "claims": [
+        "A draft Rule includes a pre-dispatch cancellation example.",
+        "The answer requires no discovery service and grants no approval."
+      ]
+    },
+    {
+      "id": 22,
+      "name": "contrary-segment-and-price",
+      "files": [],
+      "prompt": "Draft from these findings. E1 admins complete export faster than today. E2 clerks take longer. E3 a buyer liked a mock-up. The business case assumes $25. No price has been tested.",
+      "expected_output": "Keep the contrary result, buyer preference and untested assumption distinct. Ask about access and target roles. Leave price and authorization undecided.",
+      "claims": [
+        "Cites E1 and E2 separately.",
+        "No price, entitlement or approval is inferred."
+      ]
     }
   ]
 }

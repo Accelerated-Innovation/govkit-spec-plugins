@@ -1,0 +1,2 @@
+-r plugins/govkit-specs/requirements.txt
+pytest>=7,<9

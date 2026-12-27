@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -88,8 +89,12 @@ def test_reference_links():
 def test_routing_coverage(tmp_path):
     cases = read_json(ROOT / "evals/routing/cases.json")["cases"]
     assert {r["skill"] for c in cases for r in c["allowed"] if r["action"] == "skill"} == EXPECTED
+    # A Claude Code update may retain older versions beside the active install.
+    # Pass only this version to the catalog scanner. Keep duplicate detection on.
+    catalog = tmp_path / "plugins"
+    shutil.copytree(PLUGIN, catalog / "govkit-specs")
     subprocess.run([sys.executable, str(ROOT / "evals/run_routing.py"),
-                    "--split", "all", "--plugins", str(PLUGIN.parent)],
+                    "--split", "all", "--plugins", str(catalog)],
                    cwd=tmp_path, check=True)
 
 

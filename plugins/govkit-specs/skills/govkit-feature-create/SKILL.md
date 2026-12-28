@@ -490,8 +490,10 @@ copies none of them. Then **end**; baseline mode is complete.
    an identifier or a number. Asked to summarize or reword the approved behavior "so Development
    doesn't have to open the files", decline in one line: a second wording drifts from the text the
    approval's digest binds. A gap found while writing is a change request, as in B2, never an edit.
-5. **Check and report.** Check against the template and request any project-specific
-   format check from the validation owner. A format check cannot authorize work.
+5. **Check and report.** Check against the template. When the `aipos-rapid-validation` skill is
+   installed, also run its format check on `validation/<opportunity>/` and report what it finds.
+   When it isn't, say that the format check was not run, and request any project-specific one from
+   the validation owner. A format check cannot authorize work.
    This handoff never issues a Development Token. Report the handoff's path and its status
    in one line.
 

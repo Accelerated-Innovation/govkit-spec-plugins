@@ -1,6 +1,6 @@
 ---
 name: govkit-map-render
-description: "Render an existing feature corpus, and optionally a workflow source, into one HTML map of feature dependencies, advisory assessments, and L1/L2/L3 journey views. Use for release dashboards, cross-feature comparisons, and journey views of journeys that already have workflow source. When the journey has no workflow.json yet, govkit-workflow-create goes first and hands rendering here. Delegate draft-quality scoring to feature-refine (a scored map of unreviewed draft packages means draft-quality scores), reviewed-repo readiness to feature-readiness, and complexity scoring to feature-slice only when complexity or sizing is asked for. This view does not issue tokens."
+description: "Render an existing feature corpus, and optionally a workflow source, into one HTML map of feature dependencies, advisory assessments, and L1/L2/L3 journey views. Use for release dashboards, cross-feature comparisons, and journey views of journeys that already have workflow source. When the journey has no workflow.json yet, govkit-workflow-create goes first and hands rendering here. Delegate draft-quality scoring to feature-refine (a scored map of unreviewed draft packages means draft-quality scores), reviewed-repo readiness to feature-readiness, and complexity scoring to feature-slice only when complexity or sizing is asked for. This view approves nothing."
 ---
 
 # GovKit Map Render — the feature map and its journey views
@@ -23,7 +23,7 @@ The deliverable is one HTML file with no external dependencies, because it gets 
 
 Every displayed assessment is advisory, including draft-quality badges from
 feature-refine and readiness badges from feature-readiness. State that the chosen
-badges do not issue a Development Token or authorize implementation. A batch
+badges are not a product approval and do not authorize implementation. A batch
 refinement score also does not establish that a human review has taken place.
 
 ## Workflow
@@ -91,7 +91,7 @@ evidence. Do not infer approval from a path, tracker status, or score.
 
 State the rubric in the map's lede and label each badge in a mixed corpus. A 7.5
 does not mean the same thing on the two scales. Batch readiness remains advisory;
-it never writes a token or supplies missing human review.
+it never approves anything or supplies missing human review.
 
 For a mixed corpus, ask which gate the user is trying to see before rendering. The answer is usually "the one we have not passed yet".
 
@@ -145,7 +145,7 @@ Deliver with `SendUserFile`. A feature map is something a team returns to, so al
 
 ## What the badge must never imply
 
-The Development Token is a governance signal, and the fastest way to discredit the whole map is to let the number read as a verdict it was never meant to be. Three things have to survive into the artifact:
+A readiness badge is easy to misread, and the fastest way to discredit the whole map is to let the number read as a verdict it was never meant to be. Three things have to survive into the artifact:
 
 **The blocker list is the gate; the score is advisory.** A feature can score 7.5 and still be Blocked because one critical blocker stands. If the map does not make that legible, readers will rank features by number and act on the ranking.
 
@@ -169,10 +169,10 @@ they follow the same logic as the section above:
 no identifier sends a reader to go and guess, which is how people end up
 reading CI logs to find out where delivery stands.
 
-**A blocked commitment is not a Blocked token.** Different failures, different
+**A blocked commitment is not a Blocked package.** Different failures, different
 fixes: the approval is gone and editing the package will not help, versus the
 package is not ready yet. The chip never rewrites one verdict into the other,
-and a card can legitimately show an Approved token beside a blocked
+and a card can legitimately show an Approved score beside a blocked
 commitment.
 
 **`authorizes_work: null` renders as *unverified*.** Could-not-determine is

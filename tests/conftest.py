@@ -72,12 +72,6 @@ def features(repo_ingest, corpus):
 
 
 @pytest.fixture(scope="session")
-def readiness_state():
-    return _load("readiness_state",
-                 skill_path("govkit-feature-readiness") / "scripts" / "readiness_state.py")
-
-
-@pytest.fixture(scope="session")
 def change_package():
     return _load("change_package",
                  skill_path("govkit-feature-refine") / "scripts" / "change_package.py")

@@ -33,7 +33,7 @@ See the [order cancellation walkthrough](docs/cancel-order.md), [skill directory
 Drafting in chat needs no Python environment. To run the Python helpers, use Python 3.11 or newer. From a checkout of this repository at your installed release, prepare an environment and activate it before starting Claude Code.
 
 ```bash
-git clone --branch v1.0.2 https://github.com/Accelerated-Innovation/govkit-spec-plugins.git
+git clone --branch v1.1.0 https://github.com/Accelerated-Innovation/govkit-spec-plugins.git
 cd govkit-spec-plugins
 python3 -m venv .venv
 source .venv/bin/activate

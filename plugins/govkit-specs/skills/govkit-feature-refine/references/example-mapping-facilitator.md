@@ -55,7 +55,7 @@ Use this reference when:
 - PMs are unsure whether the Gherkin reflects intent
 - QA needs stronger evidence or edge-case coverage
 - Engineering sees ambiguity dangerous for AI coding agents
-- The team needs a Development Token decision
+- The team needs a readiness recommendation
 
 Do not use this reference after coding has started except for change review or defect-driven clarification.
 
@@ -97,7 +97,7 @@ The skill should produce:
 - NFR gaps
 - Evaluation gaps
 - GovKit readiness score
-- Development Token recommendation
+- Readiness recommendation
 
 ## Facilitation principles
 
@@ -221,7 +221,7 @@ Owns:
 - Separating rules, examples, questions, and scope
 - Preventing premature implementation design
 - Capturing decisions in the tracker
-- Driving the Development Token decision
+- Driving the readiness recommendation
 
 The facilitator should not own product intent.
 
@@ -376,7 +376,7 @@ Skill action:
 Return:
 
 ```markdown
-## Development Token recommendation
+## Readiness recommendation
 
 Decision: Approved | Approved with edits | Blocked
 Score: <score>/10
@@ -492,7 +492,7 @@ Use this standard response format.
 ## Readiness score
 <score>/10
 
-## Development Token recommendation
+## Readiness recommendation
 Approved | Approved with edits | Blocked
 
 ## Notes for generator improvement
@@ -511,7 +511,7 @@ Minimum tracker updates:
 - Open questions are resolved, deferred, or marked blocking
 - Out-of-scope items are recorded
 - Readiness score is recorded
-- Development Token decision is recorded
+- Readiness recommendation is recorded
 
 ## Handoff to repo mode
 

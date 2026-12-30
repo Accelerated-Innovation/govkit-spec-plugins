@@ -61,7 +61,7 @@ Long chains render wide and the container scrolls horizontally. That is delibera
 
 ## Visual grammar
 
-**Development Token ribbon** across the top of each card, colour-coded, with the score. Green Approved, amber Approved with edits, red Blocked.
+**Readiness ribbon** across the top of each card, colour-coded, with the score. Green Approved, amber Approved with edits, red Blocked.
 
 **Score pill** on each chain node, same colours. This is the piece that makes readiness spatial — a reader sees *where* in the flow the weakness sits.
 

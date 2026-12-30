@@ -359,7 +359,7 @@ The PM should enter refinement with a recommended decision.
 | Needs targeted discussion | Specific rules, outcomes, or questions need team input. |
 | Not ready | Feature intent or scope needs more Product work before refinement. |
 
-The final Development Token decision happens with the team.
+The team makes the final call on whether the draft goes to the repo.
 
 ## PM pre-review summary format
 
@@ -487,4 +487,4 @@ The refinement team should leave with:
 - Resolved questions
 - Deferred scope
 - GovKit readiness score
-- Development Token decision
+- Readiness recommendation

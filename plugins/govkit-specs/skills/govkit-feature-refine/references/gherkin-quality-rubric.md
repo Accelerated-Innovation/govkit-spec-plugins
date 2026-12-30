@@ -14,7 +14,7 @@
 - [Rubric dimensions](#rubric-dimensions)
 - [Reviewer responsibilities](#reviewer-responsibilities)
 - [Review output](#review-output)
-- [Development Token decision](#development-token-decision)
+- [Readiness recommendation](#readiness-recommendation)
 - [Skill response format](#skill-response-format)
 - [Generator feedback rules](#generator-feedback-rules)
 - [Repo readiness note](#repo-readiness-note)
@@ -384,11 +384,11 @@ A completed review should produce:
 * Deferred questions
 * Out-of-scope notes
 * GovKit readiness score
-* Development Token decision
+* Readiness recommendation
 
-## Development Token recommendation
+## Readiness recommendation
 
-This rubric produces a recommendation. The Development Token that authorizes AI-assisted coding is issued by `govkit-feature-readiness` against the feature package in the repo, using its stricter 12-dimension rubric. Refinement judges whether the team understands the feature; readiness judges whether the repo can execute it.
+This rubric produces a recommendation about the draft. `govkit-feature-readiness` checks the feature package in the repo, using its stricter 12-dimension rubric. Refinement judges whether the team understands the feature; readiness judges whether the repo can execute it.
 
 Use this language:
 

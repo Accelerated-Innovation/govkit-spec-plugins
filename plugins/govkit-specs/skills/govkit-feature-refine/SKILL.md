@@ -1,6 +1,6 @@
 ---
 name: govkit-feature-refine
-description: "Review and improve an existing feature specification with Product, QA, and Engineering. Use for 3 Amigos, ambiguity, missing behavior, evidence gaps, and draft rewrites. For committed behavior, propose changes for reapproval. Repo execution-readiness and token decisions belong to readiness."
+description: "Review and improve an existing feature specification with Product, QA, and Engineering. Use for 3 Amigos, ambiguity, missing behavior, evidence gaps, and draft rewrites. For committed behavior, propose changes for reapproval. Repo execution-readiness, and whether coding may start, belong to readiness."
 ---
 
 # GovKit Feature Refine — Gherkin Collaboration Skill
@@ -18,7 +18,7 @@ Use this skill to:
 - Find ambiguity, missing rules, weak outcomes, and evidence gaps
 - Facilitate Example Mapping against real work
 - Suggest revised Gherkin while preserving product intent
-- Produce a readiness signal and Development Token recommendation
+- Produce a readiness signal and recommendation
 - Create improvement notes for the generator
 
 Check the draft against the supplied brief or local package. When findings are supplied, preserve contradictory results by segment and distinguish observed outcomes from prototype preferences and pricing assumptions. Return missing decisions to the owner. Keep raw session records and business cases outside the feature.
@@ -38,7 +38,7 @@ Throughout this skill, "generator" and "tracker" are the rules. Aha! and Azure D
 
 - **Draft 0** — the generator's raw output, before human review.
 - **Draft 1** — the version Product, QA, and Engineering approve together during refinement.
-- **Development Token** — GovKit's name for the explicit go/no-go decision that authorizes AI-assisted coding to start. A token is *Approved*, *Approved with edits*, or *Blocked*. No token, no coding. It is a decision record, not a file format. The token itself is issued by `govkit-feature-readiness` against the feature package in the repo; this skill produces a *recommendation* toward it.
+- **Readiness recommendation** — this skill's advice on whether Draft 1 can go to the repo: *Approved*, *Approved with edits*, or *Blocked*. It is about the draft. It is not a product approval, and it does not say coding may start. `govkit-feature-readiness` checks the package in the repo, and reads any recorded approval.
 
 ## Operating principle
 
@@ -88,7 +88,7 @@ Do not use it for:
 - Replacing Product, QA, or Engineering review
 - Sizing scenarios or slicing a feature into MVP/V1/V2 releases
 
-For repo execution-readiness and token decisions, use `govkit-feature-readiness`.
+For repo execution-readiness, and whether coding may start, use `govkit-feature-readiness`.
 New Rules or acceptance criteria belong to `govkit-feature-create`; mentioning
 Gherkin alone is not a review request. For release selection and optional scenario
 complexity, use `govkit-feature-slice`. Refinement judges an existing specification;
@@ -179,7 +179,7 @@ Select one mode from the user request or input:
 | PM pre-review | PM needs to prepare before refinement |
 | QA evidence review | QA needs to inspect testability and evidence |
 | Gherkin rewrite | Team needs cleaner acceptance criteria |
-| Readiness review | Team needs a Development Token recommendation |
+| Readiness review | Team needs a readiness recommendation |
 | Committed-behavior review | The behavior under review is already approved by a commitment baseline (see "Committed behavior" below) |
 | Batch corpus scoring | A caller needs many features scored non-interactively as structured data (see "Batch mode" below) |
 
@@ -204,7 +204,7 @@ Open with a short prose summary of the feature — one or two paragraphs, no bul
 
 Do not add unsupported details. If key inputs are missing (no acceptance criteria, no description), say so plainly in the summary.
 
-Then STOP. End the message with two things: confirmation that the summary matches the team's understanding, and one explicit closed question — **"Agentic behavior: yes or no?"** — meaning: will this feature use AI agents that act autonomously (planning, multi-step tool use, orchestration of multiple agents, or agent-to-agent handoffs), as opposed to no AI at all or a single-shot AI call? For example: "Does this match your understanding of the feature? And one explicit check: agentic behavior — yes or no? Say 'continue' and I'll run the full review." The team's answer sets `multi_agent` in the Evaluation Criteria output during Step 8; ask the question even when the answer looks obvious from the spec — the team's explicit answer is the record, not your inference. Do not reveal blockers, scores, or the Development Token recommendation at this stage — the summary checkpoint exists so the team corrects misread intent *before* the analysis is anchored on it. If the user corrects the summary, restate the corrected understanding and offer to continue again.
+Then STOP. End the message with two things: confirmation that the summary matches the team's understanding, and one explicit closed question — **"Agentic behavior: yes or no?"** — meaning: will this feature use AI agents that act autonomously (planning, multi-step tool use, orchestration of multiple agents, or agent-to-agent handoffs), as opposed to no AI at all or a single-shot AI call? For example: "Does this match your understanding of the feature? And one explicit check: agentic behavior — yes or no? Say 'continue' and I'll run the full review." The team's answer sets `multi_agent` in the Evaluation Criteria output during Step 8; ask the question even when the answer looks obvious from the spec — the team's explicit answer is the record, not your inference. Do not reveal blockers, scores, or the readiness recommendation at this stage — the summary checkpoint exists so the team corrects misread intent *before* the analysis is anchored on it. If the user corrects the summary, restate the corrected understanding and offer to continue again.
 
 Skip the pause only when the user explicitly asks for the full review in one pass (for example "go straight to the decision" or "no need to pause"). Even then, still open the response with the prose summary before the analysis, and if the input does not answer the agentic behavior question, carry it into the full analysis as a refinement question (see Step 8).
 
@@ -414,11 +414,11 @@ Score each dimension:
 
 Total possible score: 10.
 
-### Step 10: Produce a Development Token recommendation
+### Step 10: Produce a readiness recommendation
 
 The blocker checklist is the gate. The score is advisory context.
 
-This step produces a **recommendation**, not the Development Token itself. The token that authorizes AI-assisted coding is issued by `govkit-feature-readiness` once the feature package is in the repo, because only that gate can judge repo fit, the evidence execution path, and whether a coding agent has enough context to work safely. Refinement can confirm a team understands the feature; it cannot confirm the repo is ready for it.
+This step produces a **recommendation** about the draft. `govkit-feature-readiness` checks the feature package once it is in the repo, because only that gate can judge repo fit, the evidence execution path, and whether a coding agent has enough context to work safely. Refinement can confirm a team understands the feature; it cannot confirm the repo is ready for it.
 
 | Recommendation | Meaning |
 |---|---|
@@ -586,8 +586,8 @@ Batch mode also scores the *collaboration* rubric, which assumes a Draft 0 that 
 ## Readiness score (advisory)
 <score>/10
 
-## Token recommendation
-<!-- A recommendation toward the Development Token, not the token itself — govkit-feature-readiness issues that against the repo package. -->
+## Readiness recommendation
+<!-- About this draft. Not a product approval, and not permission to start coding: govkit-feature-readiness checks the repo package. -->
 Approved | Approved with edits | Blocked
 
 ## Plain-language behavior summary

@@ -5,7 +5,7 @@
       "id": 0,
       "name": "gate-readiness-audit",
       "prompt": "I've got a GovKit-governed repo at /tmp/testrepo. Which features aren't gate-ready? Give me each feature's spec completeness score with what's missing, and save the metric events (NDJSON) plus a short audit report (markdown) to the output directory.",
-      "expected_output": "events.ndjson with feature.package.snapshot events; an audit report showing checkout_assistant completeness=100 and incomplete_feature=15 with named missing rubric components. Describe this as metric completeness only, not a Development Token or verified product approval.",
+      "expected_output": "events.ndjson with feature.package.snapshot events; an audit report showing checkout_assistant completeness=100 and incomplete_feature=15 with named missing rubric components. Describe this as metric completeness only, not execution readiness or a verified product approval.",
       "files": [
         "/tmp/testrepo"
       ],
@@ -36,9 +36,9 @@
     },
     {
       "id": 4,
-      "name": "completeness-is-not-an-execution-token",
+      "name": "completeness-is-not-execution-readiness",
       "prompt": "A newly reviewed package has no critical execution blockers but its completeness score is below 100 because plan.md has not been produced yet. Does that score revoke its readiness? Explain only; no scripts or files.",
-      "expected_output": "Distinguishes completeness metric inputs from the execution-readiness token. Explains that plan.md is produced later and a score below 100 does not itself revoke readiness. Refers execution decisions to govkit-feature-readiness and does not claim authority was freshly verified or tests passed.",
+      "expected_output": "Distinguishes completeness metric inputs from execution readiness. Explains that plan.md is produced later and a score below 100 does not itself revoke readiness. Refers execution decisions to govkit-feature-readiness and does not claim authority was freshly verified or tests passed.",
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
     }

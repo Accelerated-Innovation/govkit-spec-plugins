@@ -27,7 +27,7 @@ spec completeness) and **Pair 6** (eval coverage at gate).
 10 architecture_preflight (required iff marker level = 5; auto-award otherwise).
 Score 100 satisfies this metric's completeness rubric (historically called
 "gate-ready" for the spec lead-time clock). This metric does not authorize
-execution, issue a Development Token, verify product approval, or establish
+execution, make a package ready to build, verify product approval, or establish
 passing implementation evidence. Later platform artifacts contribute to the
 score, so a newly execution-ready package may legitimately score below 100.
 
@@ -68,30 +68,6 @@ This is an upper bound; it cannot distinguish which exact lines changed. Always
 disclose `method: file-overlap-approximation` when reporting. Exact line
 provenance (git blame lineage) is specified for the aggregator's v2 scan.
 
-## refinement.token.issued (RESERVED — not emitted in v1)
-Reserved for reading the Development Token decision record that
-`govkit-feature-readiness` (the govkit-specs plugin) writes at
-`.govkit/tokens/<feature-id>.json` when it issues a decision. (Attribution note:
-`govkit-feature-refine` produces a token *recommendation*; the token itself is
-issued by the readiness gate — the record and this event follow the issuer.)
-The record carries the local readiness decision — Approved / Approved with edits /
-Blocked — with any applicable product-approval and authority references. It does
-not grant product approval or prove implementation has passed verification. Now that the record exists as exhaust,
-emitting this event unlocks Tier 2 metrics (refinement lead time Draft 0→Token,
-blocked-token rate) without changing any v1 metric IDs.
-Fields (mirroring the record): `feature_id`, `decision`
-(approved|approved_with_edits|blocked), `score`, `blockers[]`, `draft_version`, `ts`.
-
-**The record grew in increment 14A and this field list did not.** It now also
-carries `kind`, `authoritative`, `states[]` and `product_approval` — the token
-became a *derived execution-readiness record referencing a product approval*
-rather than the decision itself. The reserved event schema deliberately **does not include** those fields: the six above are what the Tier 2 metrics need, and adding more
-would change what `refinement.token.issued` means without any metric asking
-for it. `tests/test_token_record_contract.py` asserts the six are still
-present in what the readiness gate writes, because a reference document and a
-script in another skill drift silently otherwise — the first version of that
-record dropped three of them.
-
 ### Why no new events for commitment authority (increment 14C)
 
 The behavior-contract work produces four candidate events: commitment
@@ -107,8 +83,7 @@ like.
 
 The plan permits exactly this: *"If no telemetry event contract is needed for
 the pilot, defer new metrics and retain structured evidence reports."* The
-structured evidence already exists and is richer than a counter: the token
-record carries `states[]` and `product_approval`, `govkit verify-contract`
+structured evidence already exists and is richer than a counter: `govkit verify-contract`
 reports per-commitment drift and authority, and a change package records what
 was proposed and that it was not submitted.
 

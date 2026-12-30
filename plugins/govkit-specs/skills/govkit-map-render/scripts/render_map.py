@@ -357,9 +357,9 @@ CMTWORD = {True: "authorized", False: "blocked", None: "unverified"}
 def commitment(f, scores):
     """The chip naming this feature's commitment and its state, or "".
 
-    Two things a reader cannot get from a Development Token: *which*
+    Two things a reader cannot get from the readiness score: *which*
     commitment governs this feature, and whether it still authorizes work.
-    A blocked commitment and a blocked token are different failures with
+    A blocked commitment and a blocked package are different failures with
     different fixes — the package is not ready, versus the approval is gone
     and editing the package will not help — so the chip never rewrites one
     verdict into the other.
@@ -393,7 +393,7 @@ def commitment(f, scores):
     # A reading whose freshness cannot be assessed is not a verified one.
     # Rendering an untimed `True` as the confident green is precisely the
     # thing the read time exists to prevent: a chip indistinguishable from
-    # a fresh check. 14A settled this for the token; the pixel agrees.
+    # a fresh check. The readiness gate reads it the same way.
     untimed = authorizes is True and when is None
     state = None if untimed else authorizes
 
@@ -418,7 +418,7 @@ def readiness(f, scores):
           '</span>') if s.get("notAssessable") else ""
     tok = (f'<div class="token {tc}"><span class="tk">{e(s["decision"])}</span>'
            f'<span class="tsc"><b>{s["score"]:g}</b>/10</span>'
-           f'<span class="tlab">Development Token &#183; advisory score</span>{na}</div>')
+           f'<span class="tlab">Readiness &#183; advisory score</span>{na}</div>')
 
     dims = "".join(
         '<tr class="d{c}"><td class="dn">{n}</td><td class="dnm">{nm}</td>'
@@ -1233,10 +1233,10 @@ def render(feats, scores, sizing, cfg, workflow=None, assets=None):
         mean = round(sum(v["score"] for v in vals) / len(vals), 1)
         gov = (f'<div class="stat g"><b>{nok}</b><span>Approved</span></div>'
                f'<div class="stat a"><b>{mean}</b><span>Mean readiness</span></div>'
-               f'<div class="stat r"><b>{nb}</b><span>Token blocked</span></div>')
+               f'<div class="stat r"><b>{nb}</b><span>Not ready</span></div>')
         govnote = (
             '<p class="govnote"><b>Readiness badges.</b> Every feature card carries a GovKit '
-            '<b>Development Token</b> &#8212; <span class="tki tok-ok">Approved</span> '
+            '<b>readiness result</b> &#8212; <span class="tki tok-ok">Approved</span> '
             '<span class="tki tok-edit">Approved with edits</span> '
             '<span class="tki tok-block">Blocked</span> &#8212; with an advisory score out of 10 '
             "from the Gherkin Quality Rubric's ten dimensions. <b>The blocker list is the gate, "
@@ -1259,11 +1259,11 @@ def render(feats, scores, sizing, cfg, workflow=None, assets=None):
                 'that is a <b>snapshot</b> of what was read when this page was generated. It '
                 'does not gate anything and it can be out of date the moment it is written '
                 '&#8212; the gate runs in CI, against a fresh read. A <em>blocked commitment</em> '
-                'and a <em>Blocked</em> token are different failures: the first means the '
+                'and a <em>Blocked</em> package are different failures: the first means the '
                 'approval is gone and editing the package will not help, the second means the '
                 'package is not ready yet.</p>')
         tkleg = ('<div class="legend tkleg"><span>The pill on each node is that feature&#39;s '
-                 'GovKit readiness score out of 10. Colour is the Development Token, not the '
+                 'GovKit readiness score out of 10. Colour is the readiness result, not the '
                  'number &#8212; a high score with an open blocker still reads as Blocked. Open '
                  'the feature card below for the blockers behind each one.</span></div>')
     else:

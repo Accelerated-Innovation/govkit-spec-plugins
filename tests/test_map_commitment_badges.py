@@ -1,8 +1,7 @@
 """The map has to say which commitment is blocked — increment 14C.
 
 A feature map is where somebody looks to find out where delivery stands.
-Until now the strongest thing a card could say was a Development Token
-decision, which is a *local* readiness verdict. Under a behavior contract
+Its other badge is a *local* readiness verdict. Under a behavior contract
 the more urgent fact is often elsewhere: this feature's commitment was
 invalidated, so nothing here can merge until it is reapproved — and a map
 that cannot show that sends people to read CI logs instead.
@@ -27,10 +26,8 @@ def strip_tags(s):
 def scored(decision="Approved", **commitment):
     """One feature's score record, optionally carrying commitment state.
 
-    Note the vocabulary: map score records use `"Approved"`, while the
-    token record written by `govkit-feature-readiness` uses `"approved"`.
-    Two spellings of one decision is its own small hazard, recorded here
-    rather than silently normalised by a test.
+    Note the vocabulary: score records say `"Approved"` for a package that is
+    ready. It is not a product approval; the commitment is.
     """
     record = {
         "decision": decision,
@@ -66,10 +63,10 @@ def test_a_blocked_commitment_is_named_on_the_card(render_map, ingested):
     assert "COMMITMENT_INVALIDATED" in text
 
 
-def test_a_blocked_commitment_is_distinguishable_from_a_blocked_token(
+def test_a_blocked_commitment_is_distinguishable_from_a_blocked_package(
     render_map, ingested
 ):
-    """They are different failures with different fixes. A blocked token
+    """They are different failures with different fixes. A blocked score
     means the package is not ready; a blocked commitment means the approval
     is gone, and editing the package will not help."""
     feature = ingested["inv_full"]
@@ -80,7 +77,7 @@ def test_a_blocked_commitment_is_distinguishable_from_a_blocked_token(
 
     text = strip_tags(out).lower()
     assert "commitment" in text
-    # The token itself still reads approved — the card must not rewrite one
+    # The score itself still reads approved — the card must not rewrite one
     # verdict into the other.
     assert "approved" in text
 
@@ -98,7 +95,7 @@ def test_a_current_commitment_is_shown_without_alarm(render_map, ingested):
 
     assert "cmt-1" in strip_tags(out)
     # Asserted on the rendered element, not on the string appearing
-    # anywhere. A word search catches the filter legend's "Token blocked";
+    # anywhere. A word search catches the filter legend's "Blocked";
     # a bare `"cmt-block" not in out` catches the stylesheet, which defines
     # every class the page can use. Absence assertions against a whole
     # document need an anchor, and this is the third one in this file that
@@ -171,8 +168,7 @@ def test_authority_with_no_read_time_is_not_shown_as_authorized(render_map, inge
     when `checked_at` was absent.
 
     A reading whose freshness cannot be assessed is not a verified one.
-    14A settled this for the token: past the window it is execution
-    readiness only. The pixel has to agree.
+    The readiness gate reads it the same way, and the pixel has to agree.
     """
     feature = ingested["inv_full"]
     out = render(render_map, [feature], {feature["key"]: scored(

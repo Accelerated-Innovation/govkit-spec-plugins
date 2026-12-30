@@ -14,7 +14,7 @@ Run a command from a Claude Code project session. Select the action you need. An
 | [`/govkit-specs:govkit-workflow-create`](skills/govkit-workflow-create/SKILL.md) | Author `workflow.json` with actors, transitions and references to canonical behavior. |
 | [`/govkit-specs:govkit-feature-slice`](skills/govkit-feature-slice/SKILL.md) | Recommend release scope, prerequisites and optional complexity scores. Record confirmed release tags. |
 | [`/govkit-specs:govkit-map-render`](skills/govkit-map-render/SKILL.md) | Render dependency and journey views, with advisory assessments from the owning skills. |
-| [`/govkit-specs:govkit-feature-readiness`](skills/govkit-feature-readiness/SKILL.md) | Assess a reviewed repository package and record a person’s Development Token decision in `.govkit/tokens/<feature-key>.json`. |
+| [`/govkit-specs:govkit-feature-readiness`](skills/govkit-feature-readiness/SKILL.md) | Report whether a reviewed repository package is ready to build from and, separately, whether its recorded approval still holds. |
 | [`/govkit-specs:govkit-synthetic-data`](skills/govkit-synthetic-data/SKILL.md) | Generate reproducible fixtures with a seeded generator and coverage manifest. |
 | [`/govkit-specs:govkit-metrics-emit`](skills/govkit-metrics-emit/SKILL.md) | Emit delivery events and completeness diagnostics as NDJSON. |
 

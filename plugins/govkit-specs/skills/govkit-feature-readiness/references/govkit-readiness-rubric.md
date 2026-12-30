@@ -28,7 +28,7 @@ Use it for:
 - Pre-coding readiness checks
 - AI coding agent handoff reviews
 - PR preparation checks
-- Development Token decisions
+- Questions about whether coding may start
 
 ## Operating principle
 
@@ -38,15 +38,20 @@ Refinement approves Draft 1.
 
 GovKit validates repo readiness.
 
-AI-assisted coding starts only after the feature package passes this readiness gate.
+AI-assisted coding starts only after the feature package passes this readiness gate and any recorded
+approval has been read and still holds.
 
 ## Readiness decision
 
 | Decision | Meaning |
 |---|---|
-| Approved | The feature package is ready for GovKit execution and AI-assisted coding. |
-| Approved with edits | Minor issues remain. Fix them before implementation starts. |
-| Blocked | Do not start AI-assisted coding. Resolve blockers first. |
+| Ready | The feature package is ready for GovKit execution and AI-assisted coding. |
+| Ready after edits | Minor issues remain. Fix them before implementation starts. |
+| Not ready | Do not start AI-assisted coding. Resolve blockers first. |
+
+This is about the package only. Whether its product approval still holds is a separate answer, read from
+the decision service: see "Readiness and approval" in `SKILL.md`. Score files keep the words `Approved`,
+`Approved with edits` and `Blocked` for these three.
 
 ## Expected feature package
 
@@ -96,13 +101,13 @@ Score each dimension from 0 to 1.
 
 Total possible score: 12.
 
-The critical blocker list is the gate. The numeric score is advisory: it shows where the package is weak but does not by itself authorize coding. If any critical blocker is present, the decision is Blocked regardless of score.
+The critical blocker list is the gate. The numeric score is advisory: it shows where the package is weak but does not by itself authorize coding. If any critical blocker is present, the package is Not ready regardless of score.
 
 | Total score       | Decision (when no blocker is present) |
 |-------------------|---|
-| 10.0 to 12.0      | Approved |
-| 8.5 to under 10.0 | Approved with edits |
-| Under 8.5         | Blocked |
+| 10.0 to 12.0      | Ready |
+| 8.5 to under 10.0 | Ready after edits |
+| Under 8.5         | Not ready |
 
 ## Critical blockers
 
@@ -315,7 +320,7 @@ The team knows how evidence will be produced — **credibly**, not yet actually.
 | 0.5 | The boundary and the suite are identified for most scenarios, but fixtures, isolation, or the evidence artifact need detail. |
 | 0.0 | No credible evidence path exists, or the path is unknown for scenarios that carry real risk. |
 
-This dimension scores the **plan**, not its execution. New step definitions and passing tests are **not** prerequisites for the Development Token — see "Ready, automated, verified" below. What is required is that nobody has to invent the approach after coding starts.
+This dimension scores the **plan**, not its execution. New step definitions and passing tests are **not** needed for a package to be ready — see "Ready, automated, verified" below. What is required is that nobody has to invent the approach after coding starts.
 
 Review checks:
 
@@ -357,8 +362,8 @@ The package is ready to feed into the GovKit workflow.
 
 Review checks:
 
-- Is the Development Token decision recorded?
-- Is `readiness_report.md` generated or ready to generate?
+- Is the next step clear to whoever picks this up?
+- Does the report state readiness and approval separately?
 - Does the scenario verification plan cover every scenario, naming the behavior and the rule each one verifies?
 - Are rules, scenarios, NFRs, evaluations and evidence connected by stable identifiers (`@rule:` / `@scenario:`) rather than by quoted wording that the next rewrite will break? A package without authored tags is keyed by derived ids and is not blocked for it; recommend the tags as an improvement.
 - Are blockers separated from improvements?
@@ -372,20 +377,20 @@ readiness gate turns into a build blocker:
 
 | State | What it means | When |
 |---|---|---|
-| **Ready to implement** | The behavior contract is complete and a credible execution path exists for every scenario | This gate. What the Development Token authorizes. |
+| **Ready to implement** | The behavior contract is complete and a credible execution path exists for every scenario | This gate |
 | **Automated** | Step definitions and tests exist and run | During implementation |
 | **Verified passing** | Those tests have actually run and passed, and the evidence exists | After implementation, at PR |
 
 **At readiness, require a credible path; after implementation, require actual results.**
 Missing step definitions and unwritten tests are not blockers at this gate — writing them
-is the work the token authorizes. What *is* a blocker is not knowing how a scenario could
+is the work that comes next. What *is* a blocker is not knowing how a scenario could
 be verified at all, because that means nobody has decided what "done" looks like.
 
 Never report "automated" or "verified passing" from this gate. It has not run anything.
 
-## Development Token rules
+## When a package is ready
 
-A Development Token is approved only when:
+All of these hold:
 
 - Score is 10.0 or higher out of 12.
 - No critical blockers exist.
@@ -393,15 +398,6 @@ A Development Token is approved only when:
 - QA evidence path is defined.
 - Engineering repo fit is acceptable.
 - AI coding agent safety is acceptable.
-
-Use this language:
-
-```markdown
-## Development Token
-Decision: Approved | Approved with edits | Blocked
-Reason: <one concise reason>
-Required before coding: <items or None>
-```
 
 ## Required readiness report format
 
@@ -418,11 +414,20 @@ The feature-readiness skill should produce:
 ## Score
 <score>/12
 
-## Decision
-Approved | Approved with edits | Blocked
+## Readiness
+Ready | Ready after edits | Not ready
+Reason: <one concise reason>
 
-## Development Token
-Approved | Not approved
+## Approval
+Approved for this exact scope | Not approved | Could not be checked | None recorded
+- Commitment: <id, or None>
+- Read: <time and how, or "not read" and why>
+- Repository: <owner/name>
+- Code and anything missing: <as returned, or None>
+
+## May coding start?
+Yes | No | Not yet | The accountable person decides
+Because: <one line, naming both answers above>
 
 ## Critical blockers
 - <blocker or None>
@@ -512,7 +517,7 @@ The feature-readiness skill must not:
 - Start implementation when blocked
 - Rewrite architecture to fit the spec
 - Treat collaboration approval as repo readiness approval
-- Require step definitions, written tests, or passing runs as a precondition for the token
+- Require step definitions, written tests, or passing runs before calling a package ready
 - Report a scenario as automated or verified passing — this gate runs nothing
 - Present a scenario carrying an unresolved placeholder as ready for execution
 - Replace human approval for risk-sensitive decisions
@@ -523,5 +528,5 @@ The skill should:
 - Separate blockers from improvements
 - Preserve traceability
 - Surface repo conflicts early
-- Keep the Development Token decision explicit
+- Keep readiness and approval on separate lines
 - Produce a clear handoff for AI-assisted coding

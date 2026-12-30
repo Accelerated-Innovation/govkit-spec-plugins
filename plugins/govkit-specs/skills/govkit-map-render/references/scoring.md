@@ -18,7 +18,7 @@ path as evidence of approval. A corpus view cannot complete the missing review.
 
 Record which rubric produced the badges in the map's lede. A 7.5 does not mean the same thing on the two scales, and a reader who assumes the wrong one will misjudge the release.
 
-Both scales have a verified path: `verify_scores.py` defaults to the 10-dimension refine scale, and `--scale readiness` validates 12-dimension readiness verdicts (rubric order, 1.0/0.5/0.0 bands, sums, and the 10 / 8.5 decision bands). For an execution-readiness assessment of reviewed repo packages, fan out exactly as below but point agents at `govkit-feature-readiness`'s SKILL.md (Batch mode section and schema) and its `references/govkit-readiness-rubric.md` instead, then verify with `--scale readiness`. Batch readiness verdicts are advisory badges — they never issue tokens and never write the token record.
+Both scales have a verified path: `verify_scores.py` defaults to the 10-dimension refine scale, and `--scale readiness` validates 12-dimension readiness verdicts (rubric order, 1.0/0.5/0.0 bands, sums, and the 10 / 8.5 decision bands). For an execution-readiness assessment of reviewed repo packages, fan out exactly as below but point agents at `govkit-feature-readiness`'s SKILL.md (Batch mode section and schema) and its `references/govkit-readiness-rubric.md` instead, then verify with `--scale readiness`. Batch readiness verdicts are advisory badges — they are never a product approval.
 
 ## Contents
 

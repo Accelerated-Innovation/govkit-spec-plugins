@@ -103,11 +103,10 @@ def verify(out: Path, repo: Path) -> dict:
         'counts': counts == {'feature.package.snapshot': 2, 'rework.observed': 2, 'gate.run.completed': 4, 'pr.merged': 2},
         'ai_trailer': ai == {42: True, 43: False},
         'no_input_canaries': not any(s in text for s in ('SYNTHETIC_ORG_SENTINEL', 'internal.example.invalid')),
-        'no_readiness_token': not (repo / '.govkit/tokens').exists(),
     }
     record = {'checks': checks, 'scores': scores, 'counts': counts, 'ai_assisted': ai,
               'components': {key: row['completeness']['components'] for key, row in snapshots.items()},
-              'command': command, 'note': 'Completeness is not an execution token or product approval.'}
+              'command': command, 'note': 'Completeness is not execution readiness or product approval.'}
     (out / 'verification.json').write_text(json.dumps(record, indent=2) + '\n')
     if not all(checks.values()):
         raise AssertionError(checks)

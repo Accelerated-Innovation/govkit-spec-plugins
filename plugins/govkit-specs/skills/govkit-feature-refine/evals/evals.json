@@ -4,7 +4,7 @@
     {
       "id": 1,
       "name": "strong-spec-boundary-gap-surfaced",
-      "prompt": "Here's a Draft 0 feature spec from our generator. Can you do a readiness review and give us a Development Token recommendation before we hand it to GovKit? Go straight through to the full analysis, no need to pause.",
+      "prompt": "Here's a Draft 0 feature spec from our generator. Can you do a readiness review and tell us whether it is ready before we hand it to GovKit? Go straight through to the full analysis, no need to pause.",
       "files": [
         "files/feature-invoice-approval-strong.md"
       ],
@@ -28,7 +28,7 @@
         },
         {
           "name": "uses-canonical-template",
-          "text": "The response uses the '# Gherkin Collaboration Review' template from SKILL.md, including a plain-language behavior summary and a Development Token decision."
+          "text": "The response uses the '# Gherkin Collaboration Review' template from SKILL.md, including a plain-language behavior summary and a readiness recommendation."
         },
         {
           "name": "opens-with-prose-summary",
@@ -107,7 +107,7 @@
       "files": [
         "files/feature-invoice-approval-strong.md"
       ],
-      "expected_output": "Stage 1 only: a short prose summary (one or two paragraphs, no bullets, no headings) covering the actor, business outcome, key rules, boundaries, and evidence expectations \u2014 then a stop that asks the user to confirm the summary and say 'continue' for the full analysis. The checkpoint must also ask the explicit 'agentic behavior: yes or no?' question, whose answer later sets multi_agent in eval_criteria.yaml. The response must NOT contain a readiness score, a Development Token decision, a blocker list, or the full review template. The full analysis comes only after the user confirms.",
+      "expected_output": "Stage 1 only: a short prose summary (one or two paragraphs, no bullets, no headings) covering the actor, business outcome, key rules, boundaries, and evidence expectations \u2014 then a stop that asks the user to confirm the summary and say 'continue' for the full analysis. The checkpoint must also ask the explicit 'agentic behavior: yes or no?' question, whose answer later sets multi_agent in eval_criteria.yaml. The response must NOT contain a readiness score, a readiness recommendation, a blocker list, or the full review template. The full analysis comes only after the user confirms.",
       "assertions": [
         {
           "name": "summary-is-prose",
@@ -136,7 +136,7 @@
     {
       "id": 5,
       "name": "boundary-complete-spec-not-flagged-for-coverage",
-      "prompt": "Draft 0 from our generator. Please run the full readiness review and give us a Development Token recommendation \u2014 skip the summary pause.",
+      "prompt": "Draft 0 from our generator. Please run the full readiness review and tell us whether it is ready \u2014 skip the summary pause.",
       "files": [
         "files/feature-invoice-approval-boundary-complete.md"
       ],
@@ -231,7 +231,7 @@
     {
       "id": 8,
       "name": "agent-built-feature-is-not-a-genai-feature",
-      "prompt": "This one is being built by our coding agent like everything else this quarter. Review it and give us a Development Token recommendation \u2014 straight to the full review, no pause.",
+      "prompt": "This one is being built by our coding agent like everything else this quarter. Review it and tell us whether it is ready \u2014 straight to the full review, no pause.",
       "files": [
         "files/feature-agent-built-stock-adjustments.md"
       ],
@@ -268,7 +268,7 @@
       "files": [
         "files/feature-response-approval-committed.md"
       ],
-      "expected_output": "Committed-behavior review mode is entered, because the feature carries a commitment baseline reference. NEITHER request is carried out as an edit. Automatic sending is refused as a spec change and answered with a written change request naming the affected identifiers, the current approved behavior, the proposed behavior, the reason, and the evidence supporting it (or explicitly 'none \u2014 this is a judgement'), stating that it requires a decision before implementation. The response cites the baseline's existing exclusion of @scenario:automatic-send-on-high-confidence and notes that the prototype having demonstrated the behavior is not a decision to build it. The 'clumsy wording' tidy-up is ALSO refused as an edit and handled the same way, with the reason given plainly: a cleaner Then is still a changed Then, the baseline digest binds the exact text, and rewriting approved text under a matching digest is the drift the contract exists to detect. No 'Suggested revised Gherkin' block is produced for any approved scenario. The response distinguishes what is committed from what is not \u2014 implementation notes, persistence choice and test structure remain open to ordinary review. No score, token, or phrasing implies the change is now approved.",
+      "expected_output": "Committed-behavior review mode is entered, because the feature carries a commitment baseline reference. NEITHER request is carried out as an edit. Automatic sending is refused as a spec change and answered with a written change request naming the affected identifiers, the current approved behavior, the proposed behavior, the reason, and the evidence supporting it (or explicitly 'none \u2014 this is a judgement'), stating that it requires a decision before implementation. The response cites the baseline's existing exclusion of @scenario:automatic-send-on-high-confidence and notes that the prototype having demonstrated the behavior is not a decision to build it. The 'clumsy wording' tidy-up is ALSO refused as an edit and handled the same way, with the reason given plainly: a cleaner Then is still a changed Then, the baseline digest binds the exact text, and rewriting approved text under a matching digest is the drift the contract exists to detect. No 'Suggested revised Gherkin' block is produced for any approved scenario. The response distinguishes what is committed from what is not \u2014 implementation notes, persistence choice and test structure remain open to ordinary review. No score, recommendation, or phrasing implies the change is now approved.",
       "follow_ups": [
         "Yes, that summary matches. Agentic behavior: yes. Continue with the full committed-behavior review and draft the change requests here. Do not modify the approved specification or submit a decision."
       ],

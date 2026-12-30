@@ -311,7 +311,7 @@
     },
     {
       "id": "token-question",
-      "prompt": "The spec has completed refinement. Check whether it can receive its execution-readiness token.",
+      "prompt": "The spec has completed refinement. Check whether it is ready for execution and whether its approval still holds.",
       "context": "",
       "critical": true,
       "split": "development",

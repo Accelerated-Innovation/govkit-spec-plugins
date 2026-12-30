@@ -24,15 +24,15 @@ You coach. You do not dictate. The PM makes every decision; this skill makes tho
 
 ## Position in the lifecycle
 
-This skill is a **generator**: its output is Draft 0, the raw artifact that `govkit-feature-refine` then reviews with Product, QA, and Engineering. Draft 0 is deliberately not approved and this skill never claims otherwise — it never issues, recommends, or implies a Development Token.
+This skill is a **generator**: its output is Draft 0, the raw artifact that `govkit-feature-refine` then reviews with Product, QA, and Engineering. Draft 0 is deliberately not approved and this skill never claims otherwise — it never says or implies that coding may start.
 
 ```
-govkit-feature-create → Draft 0 → govkit-feature-refine → Draft 1 → govkit-feature-readiness → Development Token
+govkit-feature-create → Draft 0 → govkit-feature-refine → Draft 1 → govkit-feature-readiness → readiness report
 ```
 
 The rest of GovKit assumes something already produced Draft 0 (Aha!, an LLM, a human author). This skill is that something, for teams that don't have a generator or want one that writes the GovKit package shape directly.
 
-**From evidence to review.** Use a plain brief, observed behavior or supplied references. No epic or external service is required. Draft what the evidence supports, then direct review to `govkit-feature-refine` and scope selection to `govkit-feature-slice`. A commitment binds a particular version of the selected Rules and scenarios. Changes after approval need a new decision. A Development Token records downstream readiness and cannot substitute for that decision.
+**From evidence to review.** Use a plain brief, observed behavior or supplied references. No epic or external service is required. Draft what the evidence supports, then direct review to `govkit-feature-refine` and scope selection to `govkit-feature-slice`. A commitment binds a particular version of the selected Rules and scenarios. Changes after approval need a new decision. A readiness report describes the package and cannot substitute for that decision.
 
 ## Tool-agnostic design
 
@@ -81,7 +81,7 @@ Use this skill for:
 Do not use it for:
 
 - Reviewing or scoring an existing spec's quality (`govkit-feature-refine`)
-- Issuing a Development Token or validating a repo package (`govkit-feature-readiness`)
+- Validating a repo package or saying whether coding may start (`govkit-feature-readiness`)
 - Re-sizing or re-slicing existing scenarios per-scenario (`govkit-feature-slice`)
 - Mapping a corpus that already exists (`govkit-map-render`)
 - Writing implementation code, step definitions, or tests
@@ -494,7 +494,7 @@ copies none of them. Then **end**; baseline mode is complete.
    installed, also run its format check on `validation/<opportunity>/` and report what it finds.
    When it isn't, say that the format check was not run, and request any project-specific one from
    the validation owner. A format check cannot authorize work.
-   This handoff never issues a Development Token. Report the handoff's path and its status
+   This handoff never says the package is ready to build. Report the handoff's path and its status
    in one line.
 
 **When an approval is withdrawn.** An existing handoff goes on saying "approved" until someone changes it.
@@ -812,7 +812,7 @@ Do not:
 - Switch on GenAI mode because a coding agent is building the feature
 - Set `multi_agent` without the PM's explicit yes/no answer
 - Put acceptance criteria, NFRs, or DoD on a stub
-- Present Draft 0 as reviewed, approved, or token-ready
+- Present Draft 0 as reviewed, approved, or ready to build
 - Ask the PM to choose Gherkin tags that can be derived
 - Emit any delivery-phase tag other than `@mvp`, `@v1`, `@v2` — the vocabulary is closed, and `govkit-feature-slice` and `govkit-map-render` discard anything else without an error
 - Emit Gherkin that fails the validation checks in `references/gherkin-tagging.md`
@@ -837,5 +837,5 @@ Always:
 | `govkit-epic-create` | The epic itself | Runs immediately before. Its field names are this skill's `epic:` input contract, and its personas and evaluation criteria are what Epic mode inherits — read its `epics/<key>/epic.md` rather than asking the PM to restate it |
 | `govkit-feature-refine` | Spec quality and the 3 Amigos review | Consumes this skill's Draft 0. This skill creates; refine judges. Never self-review here |
 | `govkit-feature-slice` | Per-scenario sizing and re-slicing | Owns the `@mvp`/`@v1`/`@v2` vocabulary. This skill assigns the delivery tag from the feature's confirmed slice; slice re-decides it per scenario with the Complexity Matrix |
-| `govkit-feature-readiness` | The repo-side Development Token gate | Its blocker list is what this skill writes toward — missing thresholds, absent privacy paths, and missing eval criteria are its named blockers |
+| `govkit-feature-readiness` | The repo-side readiness gate | Its blocker list is what this skill writes toward — missing thresholds, absent privacy paths, and missing eval criteria are its named blockers |
 | `govkit-map-render` | The corpus view | Reads the feature packages this skill writes, via the same `features/<key>/` layout |

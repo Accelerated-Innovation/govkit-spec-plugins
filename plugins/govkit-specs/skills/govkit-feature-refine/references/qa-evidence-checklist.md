@@ -442,7 +442,7 @@ A completed QA review should produce:
 - Required PR evidence
 - Deferred test risks
 - QA readiness score
-- Development Token recommendation
+- Readiness recommendation
 
 ## Required PR evidence
 

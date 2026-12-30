@@ -15,6 +15,16 @@ Use the following equivalents for active prompts and automation. Keep historical
 | `/aipos:aipos-synthetic-data` | `/govkit-specs:govkit-synthetic-data` |
 | `/aipos:aipos-metrics-emit` | `/govkit-specs:govkit-metrics-emit` |
 
+## Development Tokens are retired in v1.1.0
+
+`govkit-feature-readiness` no longer writes `.govkit/tokens/<feature-key>.json`. It reports whether the package
+is ready and, on a separate line, whether a recorded approval still holds, read at that moment.
+
+- **Nothing to convert.** No GovKit command, check or pipeline passes or fails because of a token. You can
+  delete the `.govkit/tokens/` folder.
+- **If a script of yours reads those files,** run `govkit verify-authority` for the approval instead.
+- **To keep a record,** ask the skill to save its readiness report. It is never proof of approval.
+
 ## Choose an installation
 
 The ten commands are public starting with v1.0.0. Future specification changes

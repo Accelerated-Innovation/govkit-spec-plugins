@@ -99,7 +99,7 @@ Use this skill for:
 
 Do not use it for:
 
-- Reviewing spec quality or issuing a Development Token recommendation (`govkit-feature-refine`)
+- Reviewing spec quality or recommending whether a draft is ready (`govkit-feature-refine`)
 - Validating a repo package before coding (`govkit-feature-readiness`)
 - Mapping a whole epic (`govkit-map-render`, which calls this skill per feature)
 - Story-point estimation or velocity forecasting — complexity points are not story points, and no total here is a delivery estimate
@@ -363,5 +363,5 @@ Always:
 | Skill | Owns | Relationship |
 |---|---|---|
 | `govkit-feature-refine` | Spec quality and the 3 Amigos conversation | Refine first when the Gherkin is too weak to size; slicing revises structure, refine revises meaning |
-| `govkit-feature-readiness` | The repo-side Development Token gate | Slice tags ride along in `acceptance.feature` and survive the handoff; readiness can gate per slice |
+| `govkit-feature-readiness` | The repo-side readiness gate | Slice tags ride along in `acceptance.feature` and survive the handoff; readiness can gate per slice |
 | `govkit-map-render` | The corpus view | Calls this skill's batch mode to badge many features; renders the rollup this skill's script computes |

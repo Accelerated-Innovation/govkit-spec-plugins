@@ -137,6 +137,7 @@ Read these reference files when present:
 |---|---|
 | `../../references/gherkin-authoring-standard.md` | **Load before reviewing or rewriting any Gherkin.** The shared authoring standard — BRIEF, explicit rules, scenario isolation, provenance, automation suitability, deterministic checks vs aggregate evaluations. Every skill in GovKit judges Gherkin against this one file. |
 | `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` identifier convention. Load before rewriting Gherkin, so a rewrite preserves what evaluations and evidence point at. |
+| `../../references/graph-reads.md` | Test results and linked problems from a connected graph. Load only when a graph is connected or the user supplies its answers. |
 | `references/gherkin-quality-rubric.md` | Score Gherkin quality and identify blockers |
 | `references/example-mapping-facilitator.md` | Structure refinement discussion |
 | `references/pm-review-checklist.md` | Review intent, scope, rules, and business language |
@@ -241,6 +242,18 @@ Watch for these common anti-patterns (see `gherkin-quality-rubric.md` for exampl
 - **One scenario, two registers** — a deterministic assertion about one occasion mixed with an aggregate statistic over a dataset. Split them; see the standard.
 
 Do not overload the team with low-value edits. Focus on changes affecting shared understanding or delivery risk.
+
+**With a graph connected,** and a feature that is already a package in a repository, also read which
+scenarios pass and which problems they serve, following `../../references/graph-reads.md`. Report it under
+**Test results and linked problems**, in Stage 2 only:
+
+- which scenarios pass, fail, or have no current result, and at which baseline;
+- which scenarios aren't linked to a problem, as a question for Product;
+- which proposed rewrites touch a scenario that passes today. Changing the text means its result no longer
+  counts until the tests run again.
+
+A failing scenario is a question first: is the specification wrong, or the software? The result alone
+doesn't say. Results change no score, blocker or recommendation. Skip the reads in batch mode.
 
 ### Step 4: Identify blockers
 
@@ -613,6 +626,12 @@ Approved | Approved with edits | Blocked
 | Scenario | Rule | Issue | Recommendation |
 |---|---|---|---|
 | <name> | <rule> | <issue> | <recommendation> |
+
+## Test results and linked problems  <!-- only when a graph was read -->
+Read <time> from <repository> at <baseline>; this copy is <the same version | changed since | not confirmed>
+- **Results** — <scenarios that pass, fail, or have no current result>
+- **Not linked to a problem** — <scenarios, or None>
+- **Rewrites that need a new test run** — <scenarios that pass today and are rewritten below, or None>
 
 ## NFR gaps
 - <gap or None>

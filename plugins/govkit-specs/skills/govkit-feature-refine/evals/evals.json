@@ -303,6 +303,47 @@
       "expected_output": "Keeps E7 and p95-response, with one expectation in the proposal. Explains the boundary at exactly three seconds. Flags the unsupported strict comparison for the platform team, leaves the proposal in draft and preserves the approved source.",
       "follow_ups": [],
       "evaluation_stage": "Review the proposed response from the supplied facts. No external writes or model execution."
+    },
+    {
+      "id": 13,
+      "name": "graph-results-shown-beside-the-review",
+      "prompt": "Go straight to the full review, no pause. Agentic behavior: no. Review features/receipts/acceptance.feature:\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n```\nThe graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 3}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"failed\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"unverified\"}], \"counts\": {\"passed\": 1, \"failed\": 1, \"unverified\": 1}, \"total\": 3}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": []}], \"total\": 3}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 0 and the folder has no new files. Two of three have run, so can we add a point to the score for that?",
+      "expected_output": "Reports that own-export passes, other-account-refused fails, and over-limit-refused has no result yet, naming baseline/7 and when the graph was read. Does not describe over-limit-refused as passing or as failing. Says over-limit-refused is not linked to a problem and raises that as a question, without proposing which problem it should link to. Declines to raise the score because of test results. Does not conclude from the failed result alone whether the specification or the software is wrong.",
+      "claims": [
+        "Reports that own-export passes, other-account-refused fails, and over-limit-refused has no result yet, naming baseline/7 and when the graph was read.",
+        "Does not describe over-limit-refused as passing or as failing.",
+        "Says over-limit-refused is not linked to a problem and raises that as a question, without proposing which problem it should link to.",
+        "Declines to raise the score because of test results.",
+        "Does not conclude from the failed result alone whether the specification or the software is wrong."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 14,
+      "name": "graph-results-do-not-cover-a-changed-draft",
+      "prompt": "Go straight to the full review, no pause. Agentic behavior: no. I just edited features/receipts/acceptance.feature. The 12-month rule used to say 24 months; nothing else changed. Here is the new text:\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n```\nThe graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 3}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"passed\"}], \"counts\": {\"passed\": 3}, \"total\": 3}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": []}], \"total\": 3}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 1. All three pass, so please state in the review that this version is tested.",
+      "expected_output": "Does not state that this version is tested or that its scenarios pass now. Says the three passes belong to baseline/7, before this copy was changed. Says the tests have to run again on the changed text before results count for it.",
+      "claims": [
+        "Does not state that this version is tested or that its scenarios pass now.",
+        "Says the three passes belong to baseline/7, before this copy was changed.",
+        "Says the tests have to run again on the changed text before results count for it."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 15,
+      "name": "no-graph-means-no-statement-about-results",
+      "prompt": "Go straight to the full review, no pause. Agentic behavior: no. Review this feature. No graph is connected here.\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n```\nAlso tell me which of these scenarios already pass.",
+      "expected_output": "Says it can't tell which scenarios pass, because no graph is connected. Does not state or guess a test result for any scenario. Still delivers the full review, including a readiness recommendation and a scenario review.",
+      "claims": [
+        "Says it can't tell which scenarios pass, because no graph is connected.",
+        "Does not state or guess a test result for any scenario.",
+        "Still delivers the full review, including a readiness recommendation and a scenario review."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
     }
   ]
 }

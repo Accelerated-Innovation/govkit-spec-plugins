@@ -129,6 +129,8 @@ python scripts/render_map.py -f features.json -s scores.json -z sizing_computed.
                              -c config.json -o feature-map.html
 ```
 
+`-r results.json` is optional; see "Test results and linked problems" below.
+
 `-z` is optional and takes the *computed* sizing file. Size renders as a distribution — `2L / 5M / 3S · 41 pts` — because the Large count is the risk signal an average hides. Slice tags render as chips on scenarios, and the release-slice filter works from tagged slices only; batch recommendations appear marked `rec` and never drive grouping.
 
 **Journey views.** Pass *resolved* workflows, never a raw `workflow.json`: run `scripts/workflow_resolve.py workflow.json features.json > resolved.json` for each journey and add `-w resolved.json` once per journey. Report the resolver's diagnostics and uncovered behavior alongside the render rather than leaving them for a reader to find on the page, and when you present the map, answer both journey questions for the journeys and features the user cares about. Also tell readers how to get the same answers from the page without you — select a journey to list the scenarios that specify it, or a feature to highlight every journey and activity that uses it — because the page outlives the conversation. Those answers come from the resolved workflows and the rendered graph, so give them only after the render; before it, say what you will report, not what it will show — and never borrow identifiers from a reference's worked example as if they were the user's. A scenario that only sits under a Rule the journey references does not specify it and stays uncovered; if it belongs in the journey, its reference is added through `govkit-workflow-create`, never assumed here. The diagram's viewer ships prebuilt in `scripts/assets/`; nothing needs installing. If the renderer warns the bundle is missing, the page still carries every fact as tables — say the diagram is absent rather than implying it rendered. If there is no `workflow.json` yet, that is `govkit-workflow-create`'s job; do not draft one here to fill the section.
@@ -184,6 +186,24 @@ gates nothing and can be stale the moment it is written — the gate runs in CI
 against a fresh read — and the page says so beside the badges wherever a chip
 appears.
 
+## Test results and linked problems (only with a graph connected)
+
+Each card can show which of its scenarios pass and which problems they serve. Read the graph for each
+package as `../../references/graph-reads.md` says, copy the answers into `results.json` in the shape
+`references/rendering.md` gives, and pass it with `-r`. Copy every item exactly: the renderer refuses an
+answer whose items and counts disagree.
+
+- **Offer it when a graph is connected;** don't hold the map up for it. Without one, leave `-r` out and the
+  page is the same as before.
+- **Ask which repository** when the graph holds a package's ID in two. Until that is answered, record the
+  package's error, not a guess.
+- **Set `working_copy` from the comparison,** package by package. The map shows a pass as current only for
+  `same`.
+- **"Not found in the graph" is not "untested".** Say which packages didn't match, and that a new or
+  unindexed package looks the same.
+
+Results are a snapshot. They change no score, badge, size or release slice, and they approve nothing.
+
 ## Reading the result
 
 When presenting the map, resist listing eleven verdicts. Cluster the blockers instead — in practice they collapse into a handful of shapes across the whole corpus, and that is the actionable finding. Typical clusters: evaluation criteria carrying `TBD` thresholds on release gates; unresolved product decisions that scenarios actually branch on; missing actor or permission paths; NFRs with no measurable threshold.
@@ -197,6 +217,7 @@ Lead with the cluster, name the two or three features where it bites hardest, an
 | `references/ingestion-contract.md` | The `features.json` schema, per-adapter field mapping, Gherkin fidelity and parse-failure handling. Read before ingesting. |
 | `../../references/gherkin-authoring-standard.md` | The shared Gherkin authoring standard the corpus is judged against. |
 | `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` identifiers carried through `features.json`. |
+| `../../references/graph-reads.md` | Test results and linked problems from a connected graph. Read before writing `results.json`. |
 | `../../references/workflow-source.md` | The `workflow.json` format behind the journey views. Read before rendering one. |
 | `scripts/requirements.txt` | Pinned ingestion dependencies. Install before running `repo_ingest.py`. |
 | `references/scoring.md` | Fan-out pattern, rubric selection, and the subagent prompt. Read before scoring. |
@@ -206,6 +227,7 @@ Lead with the cluster, name the two or three features where it bites hardest, an
 | `scripts/journey_graph.py` | Join the corpus and every resolved workflow into the graph the journey diagram and tables are drawn from. Called by the renderer. |
 | `scripts/assets/` | The prebuilt journey viewer (React Flow) the renderer inlines, and the notices for the code it bundles. Generated; do not edit. |
 | `scripts/verify_scores.py` | The verification gate. Run before every render. |
+| `scripts/delivery.py` | Join `results.json` to the features on the map. Called by the renderer. |
 | `scripts/render_map.py` | Build the HTML map. |
 
 ## Related

@@ -1,7 +1,7 @@
 {
   "name": "govkit-specs",
   "description": "Draft, refine and slice feature specifications, design workflows and agent contracts, map journeys, check readiness, generate fixtures and report delivery metrics.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Accelerated Innovation"
   },

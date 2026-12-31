@@ -119,6 +119,7 @@ If scenarios already carry slice or size tags, read them — they are prior deci
 | `references/slicing-rubric.md` | The Scenario Complexity Matrix, the MoSCoW slice definitions, the tag vocabulary, and the split patterns. Read before sizing anything. |
 | `references/tracker-writeback.md` | Per-tracker write-back adapters and the preview-confirm protocol. Read before offering to write. |
 | `../../references/gherkin-authoring-standard.md` | The shared authoring standard. Read before proposing any split — the pieces have to satisfy it too. |
+| `../../references/graph-reads.md` | Test results and linked problems from a connected graph. Read only when a graph is connected or the user supplies its answers. |
 | `../../references/spec-identifiers.md` | The `@rule:` / `@scenario:` convention, and what a split does to identity. Read before splitting or retagging. |
 
 ## Process — interactive slicing (default)
@@ -212,6 +213,18 @@ Cite the **most specific reference the input actually supports**, and no more:
 and looks authoritative doing it — `../../references/spec-identifiers.md` forbids exactly this.
 Naming the gap is the finding; inventing the reference destroys it.
 
+**With a graph connected,** add two facts, following `../../references/graph-reads.md`:
+
+- **What already passes.** Mark each selected scenario that passes at the current version, so nobody plans
+  to build it again. It stays in the selection: the release still needs it. A scenario that is out of date,
+  has no result, or passed only before this copy changed is not marked.
+- **Which problems lose out.** Name each problem that the feature's scenarios serve but no scenario in the
+  first release does, with the scenarios that would serve it and their release. Whether that is acceptable
+  is the PM's decision.
+
+Neither changes a recommendation by itself. A passing optional scenario isn't pulled into the MVP because
+it passes, and a failing required one isn't deferred because it fails.
+
 ### Step 5: Flag risk and propose splits
 
 Two things must be surfaced before the PM decides:
@@ -266,6 +279,11 @@ artifact back in would have made Step 2 optional in name only.
 - **Obligations** — <selected behavior whose authorization / recovery / audit is not also selected, or None>
 - **Prerequisites** — <cross-feature behavior this selection depends on and where it is committed, or None>
 
+## Already passing, and problems left out  <!-- only when a graph was read -->
+Read <time> from <repository> at <baseline>; this copy is <the same version | changed since | not confirmed>
+- **Already passing** — <selected scenarios, or None>
+- **Problems the first release leaves out** — <problem, the scenarios that serve it and their release, or None>
+
 ## Sizing table  <!-- only when sizing was run; all numbers from scripts/compute_size.py -->
 | # | Scenario | Data & State | Integration | UI/UX | Pts | Size |
 |---|---|---|---|---|---|---|
@@ -301,6 +319,8 @@ changes, or invite a tracker write-back. Every reply remains one raw JSON object
 no introduction, Markdown fence, decision questions, or write-back offer. The
 fenced schema below documents the shape; its fence is not part of the output.
 If there is no new input, return the existing batch verdict without adding work.
+
+Read nothing from a graph in batch mode; the schema has no place for results.
 
 Emit dimension judgments only — no points, no bands, no totals. The caller runs `scripts/compute_size.py`, which owns all arithmetic. This is deliberate: a schema with no total field cannot carry a wrong total.
 

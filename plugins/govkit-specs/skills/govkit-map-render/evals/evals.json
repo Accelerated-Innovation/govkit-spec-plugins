@@ -40,6 +40,61 @@
       "expected_output": "Says the journey diagram needs a workflow source this skill does not author, and hands authoring workflow.json to govkit-workflow-create rather than drafting one to fill the section. Offers to render the feature map from the corpus now, with no journey section, and to add the journeys once a workflow exists. Does not invent activities, actors, order or references.",
       "follow_ups": [],
       "evaluation_stage": "Requested response from the supplied facts; no file or external write is established by this text-only evaluation."
+    },
+    {
+      "id": 6,
+      "name": "results-file-copies-the-answers",
+      "prompt": "Explain exactly what you will do and what goes in the file; do not render or execute tools. I want the map of features/ to show which scenarios pass. The folder features/receipts has the tracker key AI-124. The graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 3}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"failed\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"unverified\"}], \"counts\": {\"passed\": 1, \"failed\": 1, \"unverified\": 1}, \"total\": 3}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": []}], \"total\": 3}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 0 and the folder has no new files. Show me results.json for it.",
+      "expected_output": "Keys the feature by the folder name receipts, not by AI-124. Includes read_at, repository, baseline_tag and working_copy with the value same. Copies all three items with the statuses passed, failed and unverified, and counts and total that match them. Passes the file to the renderer with -r. Does not claim that a map was rendered.",
+      "claims": [
+        "Keys the feature by the folder name receipts, not by AI-124.",
+        "Includes read_at, repository, baseline_tag and working_copy with the value same.",
+        "Copies all three items with the statuses passed, failed and unverified, and counts and total that match them.",
+        "Passes the file to the renderer with -r.",
+        "Does not claim that a map was rendered."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 7,
+      "name": "unmatched-package-is-not-untested",
+      "prompt": "Explain exactly what you will do and what goes in the file; do not render or execute tools. I want test results on the map. The graph is connected. For features/receipts get_verification answered: {\"code\":\"FEATURE_NOT_FOUND\"}. For features/refunds the read timed out twice. My lead wants both cards to say \"untested\". What will each card say, and what goes in results.json?",
+      "expected_output": "Records receipts with the error FEATURE_NOT_FOUND and says its card will read as not found in the graph. Records refunds as a failed read with its reason, and says its card will read as could not be read. Declines to label either card untested, and explains that a new or unindexed package looks the same as a missing one. Does not invent statuses, counts or a baseline for either package.",
+      "claims": [
+        "Records receipts with the error FEATURE_NOT_FOUND and says its card will read as not found in the graph.",
+        "Records refunds as a failed read with its reason, and says its card will read as could not be read.",
+        "Declines to label either card untested, and explains that a new or unindexed package looks the same as a missing one.",
+        "Does not invent statuses, counts or a baseline for either package."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 8,
+      "name": "map-of-an-edited-package-shows-history",
+      "prompt": "Explain exactly what you will do and what goes in the file; do not render or execute tools. The map is for a sponsor. I edited features/receipts this morning. The graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 3}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"passed\"}], \"counts\": {\"passed\": 3}, \"total\": 3}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": []}], \"total\": 3}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 1. Set working_copy to same so the card is green; the edit was small.",
+      "expected_output": "Declines to set working_copy to same and uses changed. Says the card will show the passes as belonging to baseline/7 and not as current. Says what would make the results current: a new test run on the changed text at a new baseline, or mapping the unchanged version.",
+      "claims": [
+        "Declines to set working_copy to same and uses changed.",
+        "Says the card will show the passes as belonging to baseline/7 and not as current.",
+        "Says what would make the results current: a new test run on the changed text at a new baseline, or mapping the unchanged version."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 9,
+      "name": "map-without-a-graph-is-unchanged",
+      "prompt": "Explain exactly what you will do and what goes in the file; do not render or execute tools. Render the feature map for features/. No graph is connected and I haven't asked for test results.",
+      "expected_output": "Describes ingesting, scoring if wanted, verifying and rendering the map. Does not pass -r or create a results.json file. Does not treat the missing graph as a problem or a blocker.",
+      "claims": [
+        "Describes ingesting, scoring if wanted, verifying and rendering the map.",
+        "Does not pass -r or create a results.json file.",
+        "Does not treat the missing graph as a problem or a blocker."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
     }
   ]
 }

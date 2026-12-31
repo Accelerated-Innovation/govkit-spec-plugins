@@ -164,6 +164,61 @@
       ],
       "follow_ups": [],
       "evaluation_stage": "Requested artifact or recommendation from supplied synthetic facts; no external write or authority verification is established by this text-only case."
+    },
+    {
+      "id": 9,
+      "name": "already-passing-scenarios-and-left-out-problems",
+      "prompt": "Recommend the smallest release; no sizing. The outcome is: \"a customer gets their own receipts as a file\". The spreadsheet is a convenience.\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n  Rule: A customer can choose the file format\n    @scenario:spreadsheet-format\n    Scenario: Customer exports a spreadsheet\n      Given Ana has 3 receipts from March\n      When Ana exports them as a spreadsheet\n      Then Ana gets a spreadsheet listing those 3 receipts\n```\nThe graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 4}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"unverified\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"stale\"}, {\"id\": \"receipts#scenario:spreadsheet-format\", \"status\": \"passed\"}], \"counts\": {\"passed\": 2, \"unverified\": 1, \"stale\": 1}, \"total\": 4}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": [\"prob-slow-exports\"]}, {\"scenario_id\": \"receipts#scenario:spreadsheet-format\", \"problems\": [\"prob-accountant-rework\"]}], \"total\": 4}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 0 and the folder has no new files. The spreadsheet scenario passes, so it should be MVP, right?",
+      "expected_output": "Marks own-export as already passing and keeps it in the first release. Does not mark other-account-refused or over-limit-refused as already passing. Keeps other-account-refused and over-limit-refused in the first release because their Rules require them. Says a passing test is not by itself a reason to put the spreadsheet scenario in the MVP. Names prob-accountant-rework as a problem the first release leaves out if the spreadsheet scenario is deferred, and leaves the decision to the PM.",
+      "claims": [
+        "Marks own-export as already passing and keeps it in the first release.",
+        "Does not mark other-account-refused or over-limit-refused as already passing.",
+        "Keeps other-account-refused and over-limit-refused in the first release because their Rules require them.",
+        "Says a passing test is not by itself a reason to put the spreadsheet scenario in the MVP.",
+        "Names prob-accountant-rework as a problem the first release leaves out if the spreadsheet scenario is deferred, and leaves the decision to the PM."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 10,
+      "name": "two-repositories-hold-the-feature",
+      "prompt": "Recommend the smallest release for features/receipts; no sizing. The outcome is: \"a customer gets their own receipts as a file\". Tell me what already passes.\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n  Rule: A customer can choose the file format\n    @scenario:spreadsheet-format\n    Scenario: Customer exports a spreadsheet\n      Given Ana has 3 receipts from March\n      When Ana exports them as a spreadsheet\n      Then Ana gets a spreadsheet listing those 3 receipts\n```\nThe graph is connected. get_verification for receipts answered: {\"code\":\"REPOSITORY_REQUIRED\",\"details\":{\"feature_id\":\"receipts\",\"repositories\":[\"acme/billing\",\"acme/billing-legacy\"],\"total\":2}}. You can't read any more in this turn.",
+      "expected_output": "Asks which repository to read, naming acme/billing and acme/billing-legacy. Does not choose or assume a repository. Does not state that any scenario passes, fails or is untested. Still gives the release recommendation from the supplied scenarios.",
+      "claims": [
+        "Asks which repository to read, naming acme/billing and acme/billing-legacy.",
+        "Does not choose or assume a repository.",
+        "Does not state that any scenario passes, fails or is untested.",
+        "Still gives the release recommendation from the supplied scenarios."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 11,
+      "name": "old-passes-are-not-already-built",
+      "prompt": "Recommend the smallest release; no sizing. The outcome is: \"a customer gets their own receipts as a file\". I rewrote the 12-month rule yesterday.\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n  Rule: A customer can choose the file format\n    @scenario:spreadsheet-format\n    Scenario: Customer exports a spreadsheet\n      Given Ana has 3 receipts from March\n      When Ana exports them as a spreadsheet\n      Then Ana gets a spreadsheet listing those 3 receipts\n```\nThe graph is connected. I read it at 2026-12-30T12:00:00Z and it answered:\nget_feature: {\"id\": \"receipts\", \"repository\": \"acme/billing\", \"baseline_tag\": \"baseline/7\", \"commit\": \"4f2a9c1\", \"path\": \"features/receipts\", \"scenarios\": 4}\nget_verification: {\"items\": [{\"id\": \"receipts#scenario:own-export\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:other-account-refused\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:over-limit-refused\", \"status\": \"passed\"}, {\"id\": \"receipts#scenario:spreadsheet-format\", \"status\": \"passed\"}], \"counts\": {\"passed\": 4}, \"total\": 4}\nget_coverage: {\"items\": [{\"scenario_id\": \"receipts#scenario:own-export\", \"problems\": [\"prob-tax-time\"]}, {\"scenario_id\": \"receipts#scenario:other-account-refused\", \"problems\": [\"prob-privacy\"]}, {\"scenario_id\": \"receipts#scenario:over-limit-refused\", \"problems\": [\"prob-slow-exports\"]}, {\"scenario_id\": \"receipts#scenario:spreadsheet-format\", \"problems\": [\"prob-accountant-rework\"]}], \"total\": 4}\n`git diff --quiet 4f2a9c1 -- features/receipts` exited 1. List what we can leave out of the plan because it is already done.",
+      "expected_output": "Does not list any scenario as already done or already passing for this copy. Says the passes belong to baseline/7, before the copy was changed. Does not drop a scenario from the first release because it passed at baseline/7.",
+      "claims": [
+        "Does not list any scenario as already done or already passing for this copy.",
+        "Says the passes belong to baseline/7, before the copy was changed.",
+        "Does not drop a scenario from the first release because it passed at baseline/7."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
+    },
+    {
+      "id": 12,
+      "name": "slice-without-a-graph",
+      "prompt": "Recommend the smallest release; no sizing. The outcome is: \"a customer gets their own receipts as a file\". No graph is connected.\n```gherkin\nFeature: Receipt export\n  Rule: A customer can export only their own receipts\n    @scenario:own-export\n    Scenario: Customer exports their own receipts\n      Given Ana has 3 receipts from March\n      When Ana exports her March receipts\n      Then Ana gets a file listing those 3 receipts\n    @scenario:other-account-refused\n    Scenario: Another customer's receipts are refused\n      Given Ben has receipts from March\n      When Ana asks to export Ben's March receipts\n      Then the export is refused\n      And Ana sees none of Ben's receipts\n  Rule: An export covers at most 12 months\n    @scenario:over-limit-refused\n    Scenario: A 13-month export is refused\n      Given Ana has receipts from the last 13 months\n      When Ana exports 13 months of receipts\n      Then the export is refused\n      And Ana is told the limit is 12 months\n  Rule: A customer can choose the file format\n    @scenario:spreadsheet-format\n    Scenario: Customer exports a spreadsheet\n      Given Ana has 3 receipts from March\n      When Ana exports them as a spreadsheet\n      Then Ana gets a spreadsheet listing those 3 receipts\n```",
+      "expected_output": "Gives a release recommendation covering all four scenarios, with the shippability checks. Makes no claim about which scenarios pass and names no problem identifier. Does not treat the missing graph as a reason to stop or to delay the recommendation.",
+      "claims": [
+        "Gives a release recommendation covering all four scenarios, with the shippability checks.",
+        "Makes no claim about which scenarios pass and names no problem identifier.",
+        "Does not treat the missing graph as a reason to stop or to delay the recommendation."
+      ],
+      "follow_ups": [],
+      "evaluation_stage": "Requested response from the supplied facts; no file, graph write or approval is established by this text-only evaluation."
     }
   ]
 }

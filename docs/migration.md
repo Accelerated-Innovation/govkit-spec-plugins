@@ -15,6 +15,12 @@ Use the following equivalents for active prompts and automation. Keep historical
 | `/aipos:aipos-synthetic-data` | `/govkit-specs:govkit-synthetic-data` |
 | `/aipos:aipos-metrics-emit` | `/govkit-specs:govkit-metrics-emit` |
 
+## Test results from a connected graph in v1.2.0
+
+With a Product Definition Graph connected, `govkit-feature-refine`, `govkit-feature-slice` and
+`govkit-map-render` can show which scenarios pass and which customer problems they serve. Nothing to convert:
+without a graph all three work as before, and results never change a score, a release tag or an approval.
+
 ## Development Tokens are retired in v1.1.0
 
 `govkit-feature-readiness` no longer writes `.govkit/tokens/<feature-key>.json`. It reports whether the package

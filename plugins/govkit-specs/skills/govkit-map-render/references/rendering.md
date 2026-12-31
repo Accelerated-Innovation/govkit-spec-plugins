@@ -14,6 +14,7 @@ python scripts/render_map.py -f features.json -s scores.json -z sizing_computed.
 - [config.json](#configjson)
 - [Hand-placing the chain](#hand-placing-the-chain)
 - [Visual grammar](#visual-grammar)
+- [Test results](#test-results)
 - [The journey diagram (L1 / L2 / L3)](#the-journey-diagram-l1--l2--l3)
 - [Verifying the render](#verifying-the-render)
 - [Delivering](#delivering)
@@ -76,6 +77,43 @@ Long chains render wide and the container scrolls horizontally. That is delibera
 **Parse errors** render as a red block at the top of the acceptance-criteria panel, naming file, line and column. A feature whose Gherkin did not parse is not a feature with a thin spec, and the card must not let a reader confuse the two.
 
 **Slice tags** (`@mvp` / `@v1` / `@v2`, `@small` / `@medium` / `@large`) render as chips on scenario names, and a **release-slice filter bar** appears above the lanes whenever any scenario carries a slice tag. The filter dims scenarios outside the chosen slice and works from *tagged* slices only — recommendations never drive it, so the filter cannot present an unconfirmed release plan as a decided one. Tags inherit: a slice tag on the `Feature:` or the `Rule:` applies to the scenarios beneath it, and a scenario's own tag overrides that default.
+
+## Test results
+
+`-r results.json` adds a results line to each card, a mark on each scenario, and a panel of linked problems.
+Copy the file's content from the graph's answers; `../../../references/graph-reads.md` says how to read them.
+
+```json
+{
+  "read_at": "2026-12-30T12:00:00Z",
+  "features": {
+    "receipts": {
+      "repository": "acme/billing",
+      "baseline_tag": "baseline/7",
+      "working_copy": "same",
+      "verification": {
+        "items": [{"id": "receipts#scenario:own-export", "status": "passed"}],
+        "counts": {"passed": 1},
+        "total": 1
+      },
+      "coverage": [{"scenario_id": "receipts#scenario:own-export", "problems": ["prob-1"]}]
+    },
+    "refunds": {"error": "FEATURE_NOT_FOUND"}
+  }
+}
+```
+
+- **Features are keyed by package folder,** not by the card's key.
+- **`read_at`** is when you read the graph, with a time zone. Without it no pass shows as current.
+- **`working_copy`** is `same`, `changed` or `unknown`. Only `same` lets a pass show as current.
+- **`verification`** holds every page's items, with the `counts` and `total` as answered. If they disagree,
+  the card says the results could not be read.
+- **`coverage`** holds one row for each of this package's scenarios. Leave it out if you didn't read it. If its
+  scenarios differ from the ones in `verification`, the card says the copy is incomplete.
+- **`error`** is the code or reason when a read failed.
+
+Green means a pass for the version on the map, and nothing else. Amber is an older version's result, grey is
+no result or no match. The note above the chain says results are a snapshot; do not remove it.
 
 ## The journey diagram (L1 / L2 / L3)
 

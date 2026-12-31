@@ -46,6 +46,7 @@ def _load_sibling(name):
 
 
 journey_graph = _load_sibling("journey_graph")
+delivery_join = _load_sibling("delivery")
 
 e = lambda s: html.escape(str(s) if s is not None else "")
 
@@ -507,7 +508,49 @@ def bg_block(bg, label):
     return (f'<div class="bgb"><span class="bgh">{e(label)}{nm}</span>{steps}</div>')
 
 
-def card(f, scores, sizing, central):
+def results_strip(view):
+    """The card's line about test results, or "" when no results file was given."""
+    if not view:
+        return ""
+    if view.get("message"):
+        return (f'<div class="dlv"><span class="dlk">Test results</span>'
+                f'<span>{e(view["message"])}</span></div>')
+    if view["current"]:
+        line = f'<b>{view["passing"]} of {view["of"]} scenarios pass</b> &#183; {e(view["baseline"])}'
+    else:
+        why = ("this copy has changed since" if view["changed"] else
+               "not confirmed that this copy is still that version" if view["read_at"] else "")
+        line = (f'<b>At {e(view["baseline"])}, {view["passing"]} of {view["of"]} passed</b>'
+                f'{f" &#183; {why}" if why else ""}')
+    when = f'read {e(view["read_at"])}' if view["read_at"] else "read time unknown"
+    return (f'<div class="dlv"><span class="dlk">Test results</span><span>{line}</span>'
+            f'<span class="dlw">{e(view["repository"])} &#183; {when}</span></div>')
+
+
+def results_panel(view):
+    """Linked problems, evaluation criteria and anything that did not match."""
+    if not view or view.get("message"):
+        return ""
+    if view["problems"] is None:
+        linked = "<p>Linked problems were not read, or the copy is incomplete.</p>"
+    else:
+        names = ", ".join(f"<code>{e(p)}</code>" for p in view["problems"]) or "none"
+        linked = f"<p>Linked problems: {names}</p>"
+    n = len(view["unlinked"])
+    if n:
+        ids = "".join(f"<li><code>{e(i)}</code></li>" for i in view["unlinked"])
+        linked += (f'<p>{n} scenario{" is" if n == 1 else "s are"} not linked to a problem</p>'
+                   f'<ul class="pl">{ids}</ul>')
+    crit = "".join(f"<li><code>{e(i)}</code> {e(w)}</li>" for i, w in view["criteria"])
+    crit = f'<p>Evaluation criteria at {e(view["baseline"])}</p><ul class="pl">{crit}</ul>' if crit else ""
+    gone = "".join(f"<li><code>{e(i)}</code></li>" for i in view["elsewhere"])
+    gone = (f'<p>In {e(view["baseline"])}, but not in this copy</p><ul class="pl">{gone}</ul>'
+            if gone else "")
+    return (f'<details class="sub rlp"><summary>Results and linked problems</summary>'
+            f'{linked}{crit}{gone}</details>')
+
+
+def card(f, scores, sizing, central, results=None):
     st = f.get("status") or ""
     cls = "ok" if st == "In Delivery" else ("rdy" if st.startswith("Ready") else "wip")
     chips = "".join(f'<span class="chip in" data-art="{e(a)}">&#8592; {e(a)}</span>'
@@ -544,8 +587,10 @@ def card(f, scores, sizing, central):
             steps = steps_block(sc)
             exb = examples_block(sc)
             slattr = f' data-slice="{sl}"' if sl else ""
+            mark = ((results or {}).get("marks") or {}).get(sc.get("id"))
+            res = f'<span class="res {mark[0]}">{e(mark[1])}</span>' if mark else ""
             scs += (f'<li{slattr}><b>{e(sc.get("name", ""))}</b>'
-                    f'{outline}{tags}{steps}{exb}</li>')
+                    f'{outline}{tags}{res}{steps}{exb}</li>')
         label = e(r.get("rule") or "(no Rule declared)")
         rules += (f'<details class="rule"><summary><span class="rr">RULE</span>{label}'
                   f'<span class="ct">{len(r.get("scenarios") or [])}</span></summary>'
@@ -628,7 +673,7 @@ def card(f, scores, sizing, central):
     ntbd = len(f.get("nfrTbd") or [])
 
     return f'''<article class="card {env}" id="{e(f['key'])}" data-key="{e(f['key'])}">
-{tok}{cmtb}<header><div class="ktop">{keyhtml}
+{tok}{cmtb}{results_strip(results)}<header><div class="ktop">{keyhtml}
 {f'<span class="status {cls}">{e(st)}</span>' if st else ''}{ph}
 {'<span class="cv">client-visible</span>' if f.get('clientVisible') else ''}</div>
 <h4>{e(f.get('title',''))}</h4>
@@ -639,7 +684,7 @@ def card(f, scores, sizing, central):
 {f"<span><b>{f.get('exampleCount')}</b> examples</span>" if f.get('exampleCount') and f.get('exampleCount') != f.get('scenarioCount') else ''}
 <span><b>{len(f.get('openQuestions') or [])}</b> open</span>
 <span class="{'amber' if ntbd else ''}"><b>{ntbd}</b> NFR gaps</span>{szb}</div></header>
-<div class="body">{panel}{sizb}{scopeb}<details class="sub ac" open>
+<div class="body">{panel}{results_panel(results)}{sizb}{scopeb}<details class="sub ac" open>
 <summary>Acceptance criteria<span class="ct">{f.get('ruleCount',0)}</span></summary>
 {rules}</details>{nfrb}{evb}{oqb}{oosb}{dodb}</div></article>'''
 
@@ -1001,6 +1046,13 @@ border-bottom:1px solid rgba(0,0,0,.07)}
 .token .tsc b{font-size:14.5px;letter-spacing:-.02em}
 .token .tlab{margin-left:auto;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
 .token .na{width:100%;font-size:10.5px;color:var(--red);opacity:.9}
+.dlv{display:flex;gap:9px;flex-wrap:wrap;align-items:baseline;padding:6px 17px;font-size:11.5px;
+color:var(--ink2);border-bottom:1px solid var(--hair2)}
+.dlv .dlk{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.dlv .dlw{margin-left:auto;font-size:10.5px;color:var(--mut)}
+.rlp p{margin:0 0 7px;font-size:12px;color:var(--ink2)}
+.res{font-size:10px;padding:1.5px 6px;border-radius:3px;margin-left:6px;border:1px solid currentColor}
+.res-pass{color:var(--dep)} .res-fail{color:var(--red)} .res-old{color:var(--amb)} .res-none{color:var(--mut)}
 .tok-ok{background:#E7F2ED} .tok-ok .tk{color:var(--dep)}
 .tok-edit{background:#F8F0E3} .tok-edit .tk{color:var(--amb)}
 .tok-block{background:#F7E9E6} .tok-block .tk{color:var(--red)}
@@ -1182,7 +1234,8 @@ ul.wfd code{background:#f3f4f6;padding:.05rem .3rem;border-radius:3px}
 """
 
 
-def render(feats, scores, sizing, cfg, workflow=None, assets=None):
+def render(feats, scores, sizing, cfg, workflow=None, assets=None, delivery=None):
+    results = {} if delivery is None else delivery_join.by_key(delivery, feats)
     central = set(cfg.get("central") or [])
     lanes_cfg = cfg.get("lanes") or []
     if not lanes_cfg:
@@ -1195,7 +1248,7 @@ def render(feats, scores, sizing, cfg, workflow=None, assets=None):
 
     lanes = ""
     for L in lanes_cfg:
-        cs = "".join(card(f, scores, sizing, central) for f in feats
+        cs = "".join(card(f, scores, sizing, central, results.get(f["key"])) for f in feats
                      if (f.get("workstream") or "Features") == L["name"])
         if not cs:
             continue
@@ -1304,6 +1357,15 @@ def render(feats, scores, sizing, cfg, workflow=None, assets=None):
                   '<em>dims scenarios outside the slice &#8212; tagged slices only, '
                   'untagged scenarios dim under any filter</em></div>')
 
+    resnote = ""
+    if results:
+        resnote = (
+            '<p class="govnote"><b>Test results.</b> A <b>snapshot</b> of what the graph held for a '
+            'tagged version when it was read. A result counts as passing here only when the files on '
+            'this map are still that version. <em>No result</em> and <em>out of date</em> are not '
+            'passes. Results do not change a score or a release slice, and they are not an '
+            'approval.</p>')
+
     title = cfg.get("title", "Feature Map")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1320,7 +1382,7 @@ def render(feats, scores, sizing, cfg, workflow=None, assets=None):
 <div class="stat"><b>{len(arts)}</b><span>Artifacts</span></div>
 <div class="stat a"><b>{TQ}</b><span>Open questions</span></div>
 <div class="stat a"><b>{TN}</b><span>NFR gaps</span></div>
-{szstats}{gov}</div>{govnote}{sizenote}</header>
+{szstats}{gov}</div>{govnote}{resnote}{sizenote}</header>
 <h2>The chain</h2>
 <p class="h2s">Every producer-to-consumer link in the corpus. Each arrow is a named artifact one
 feature emits and the next reads.</p>
@@ -1346,6 +1408,9 @@ def main():
     ap.add_argument("-w", "--workflow", action="append", default=[],
                     help="resolved workflow (workflow_resolve.py output); repeat for several "
                          "journeys. Adds the L1/L2/L3 journey diagram and tables")
+    ap.add_argument("-r", "--results",
+                    help="test results and linked problems copied from the graph, keyed by "
+                         "package folder; see references/rendering.md")
     ap.add_argument("-c", "--config")
     ap.add_argument("-o", "--out", default="feature-map.html")
     a = ap.parse_args()
@@ -1368,6 +1433,14 @@ def main():
             sizing = {k: v for k, v in sizing.items() if v.get("rollup")}
     cfg = json.load(open(a.config, encoding="utf-8")) if a.config and os.path.isfile(a.config) else {}
 
+    delivery = None
+    if a.results:
+        try:
+            delivery = json.load(open(a.results, encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"warning: the results file could not be read ({type(exc).__name__}) -- "
+                  f"rendering without test results")
+
     missing = [f["key"] for f in feats if f["key"] not in scores]
     if scores and missing:
         print(f"warning: {len(missing)} feature(s) unscored: {', '.join(missing)}")
@@ -1385,7 +1458,7 @@ def main():
               "rendering the journeys as tables only")
 
     try:
-        doc = render(feats, scores, sizing, cfg, workflows or None, assets)
+        doc = render(feats, scores, sizing, cfg, workflows or None, assets, delivery)
     except journey_graph.JourneyGraphError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
